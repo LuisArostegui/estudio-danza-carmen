@@ -1,6 +1,7 @@
 ---
 # Copy: dossier 00 · «H1: Espectáculos» (literal). seoTitle and description
-# are proposals built from the dossier keywords: Needs owner confirmation.
+# are built from the dossier keywords. Elena (2026-12-12): one landing page with
+# a section per production; the menu may link each production to its section.
 title: "Espectáculos"
 seoTitle: "Espectáculos de ballet en Granada · Estudio de Danza Carmen"
 description: "Espectáculos de ballet propios en Granada: adaptamos grandes obras y cuentos para que públicos de todas las edades disfruten de la danza."
@@ -25,8 +26,5 @@ closing:
     label: "Haz tu consulta"
     href: "/contacto/"
 pendingFacts:
-  - "Needs owner confirmation: fotos identificadas por producción, con derechos del fotógrafo y consentimiento del alumnado (menores con tutor)"
-  - "Needs owner confirmation: fechas y lugares; sin fechas comprobadas se mantiene el orden del dossier"
-  - "Needs owner confirmation: título SEO y metadescripción propuestos"
-  - "Needs owner confirmation: el menú de 01 lista las siete producciones como desplegable, pero el mismo documento (§2) define Espectáculos como página independiente; se aplica la página independiente"
+  - "Needs owner confirmation: fotos de cada producción, con fecha, lugar y la colaboración con la Orquesta Clásica de Granada (Elena las enviará juntas)"
 ---

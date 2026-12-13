@@ -24,17 +24,25 @@ benefits:
   - title: "Te mueves, te sueltas y lo compartes"
     body: "Ven con alguien o ven solo/a. Te lo vas a pasar bien igual."
 # Needs owner confirmation (shown only in the private preview):
-# Proposed preview copy (not from the dossier): there is no current calendar.
+# Start date from Elena (2026-12-12): Fridays of the 2027-2028 school year.
 closing:
-  title: "Calendario por confirmar"
-  body: "Todavía no hemos publicado el calendario de los viernes. Escríbenos y te avisamos de las próximas clases."
+  title: "Empezamos en el curso 2027-2028"
+  body: "Los planes de los viernes empezarán en el curso 2027-2028. Escríbenos y te avisamos cuando publiquemos el calendario."
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: calendario vigente de los viernes (el dossier anunciaba septiembre de 2026)"
-  - "Needs owner confirmation: reserva por clase, precio y regalo de experiencia"
-  - "Needs owner confirmation: «¿Cómo funciona?» (reserva sin matrícula) queda fuera hasta confirmar"
+  - "Needs owner confirmation: calendario mensual del curso 2027-2028 y precio por clase"
 ---
+
+## ¿Cómo funciona?
+
+- Estamos en Granada centro, bien comunicado.
+- Cada viernes por la tarde hay una clase diferente.
+- Puedes venir solo un día o repetir todas las semanas.
+- Se reserva por clase (sin matrícula ni compromiso).
+- También puedes regalar una experiencia a alguien especial.
+
+Cada mes publicamos un calendario con los viernes disponibles, donde podrás ver qué clase hay cada semana y apuntarte con antelación.
 
 ## ¿Qué tipo de clases hay?
 

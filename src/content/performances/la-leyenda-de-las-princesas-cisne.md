@@ -6,6 +6,6 @@ summary: "Una producción llena de fantasía y belleza, donde el ballet se convi
 photo:
   pending: "Foto autorizada de La leyenda de las Princesas Cisne"
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de La leyenda de las Princesas Cisne (derechos y consentimiento del alumnado)"
+  - "Needs owner confirmation: fotos de La leyenda de las Princesas Cisne (por recibir de Elena)"
   - "Needs owner confirmation: fecha y lugar de la representación"
 ---

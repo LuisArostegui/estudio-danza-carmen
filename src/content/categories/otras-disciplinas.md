@@ -2,7 +2,7 @@
 # Otras disciplinas landing. Status review (noindex) until Elena signs it off.
 # subtitle: Elena's Home card text (02 · «Nuestras clases»).
 # intro, presentation and form: proposals assembled from the dossier pages of
-# each class (00 · pp. 43–51). Needs owner confirmation.
+# each class (00 · pp. 43–51), accepted by Elena on 2026-12-12.
 title: "Otras disciplinas de baile en Granada"
 menuLabel: "Otras disciplinas"
 family: otras
@@ -27,7 +27,5 @@ form:
   title: "¿Te apetece probar?"
   body: "Cuéntanos qué disciplina te interesa y te informamos de los próximos grupos y horarios."
 pendingFacts:
-  - "Needs owner confirmation: introducción, bloque «Por qué bailar con nosotras» y título del formulario (propuestos a partir de las fichas del dossier)"
-  - "Needs owner confirmation: foto representativa de la categoría y de cada clase"
-  - "Needs owner confirmation: título SEO y metadescripción"
+  - "Needs owner confirmation: foto representativa de la categoría y de cada clase (por recibir de Elena)"
 ---

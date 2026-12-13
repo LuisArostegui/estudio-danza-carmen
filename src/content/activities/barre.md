@@ -28,17 +28,15 @@ benefits:
 why:
   title: "Por qué elegir el Estudio de Danza Carmen"
   paragraphs:
-    - "Somos una escuela especializada en ballet clásico con más de 30 años de trayectoria. Nuestro equipo está formado por profesoras cualificadas tanto en danza como en pilates, lo que nos permite ofrecer clases de barre técnicamente rigurosas, seguras y adaptadas. No se trata de seguir una moda, sino de hacerlo bien."
+    - "Somos una escuela especializada en ballet clásico con más de 35 años de trayectoria. Nuestro equipo está formado por profesoras cualificadas tanto en danza como en pilates, lo que nos permite ofrecer clases de barre técnicamente rigurosas, seguras y adaptadas. No se trata de seguir una moda, sino de hacerlo bien."
     - "Trabajamos con grupos reducidos, cuidamos la ejecución de cada movimiento y te acompañamos para que realmente sientas el cambio en tu cuerpo. Además, nuestras instalaciones están preparadas para este tipo de trabajo: barra fija, suelo técnico, ambiente profesional y cercano. Aquí vienes a entrenar de forma consciente, con estilo y con sentido."
 closing:
   title: "¿Quieres probar?"
   body: "Escríbenos y te informamos de horarios y plazas disponibles. Barre puede ser ese punto de inflexión que necesitabas para moverte mejor, sentirte más fuerte y cuidarte como mereces."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: «profesoras cualificadas en pilates»"
-  - "Needs owner confirmation: «más de 30 años» frente a «más de 35 años» de la portada"
 ---
 
 ## ¿Qué es el barre?

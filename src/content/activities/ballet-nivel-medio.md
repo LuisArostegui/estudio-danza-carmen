@@ -1,7 +1,6 @@
 ---
-# Copy: dossier 00 · PAGE 26–27. Literal text except the age range (15–18
-# años), removed until Elena confirms the groups (the 01 keywords say «9+»).
-# Status review (noindex).
+# Copy: dossier 00 · PAGE 26–27. Literal text, with the dossier age range
+# (15 a 18 años) as Elena asked on 2026-12-12. Status review (noindex).
 title: "Ballet nivel medio"
 menuLabel: "Ballet nivel medio"
 family: ballet
@@ -34,13 +33,12 @@ closing:
   body: "Si ya tienes experiencia en ballet clásico y quieres retomarlo, mantenerlo o simplemente seguir disfrutando de él con nivel y libertad, este es tu grupo. Rellena el formulario y te contamos cómo empezar."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento; menores con tutor)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: edad 15–18 años en el dossier frente a «9+ años» en las palabras clave de 01"
 ---
 
 ## ¿Qué se trabaja en el nivel medio y a quién va dirigida esta clase?
 
-El nivel medio está pensado para jóvenes que ya tienen un nivel técnico consolidado en ballet clásico. Puede que hayas crecido con nosotras o que vengas de otra escuela: aquí encontrarás un grupo donde integrarte rápido, recuperar nivel si lo necesitas y seguir avanzando con seguridad.
+El nivel medio está pensado para jóvenes de entre 15 y 18 años que ya tienen un nivel técnico consolidado en ballet clásico. Puede que hayas crecido con nosotras o que vengas de otra escuela: aquí encontrarás un grupo donde integrarte rápido, recuperar nivel si lo necesitas y seguir avanzando con seguridad.
 
 En esta etapa trabajamos sobre una base clara y madura. Se perfeccionan posiciones, giros, combinaciones y repertorio con más profundidad, siempre cuidando el cuerpo, la alineación y la prevención de lesiones. No es una clase de iniciación, ni una vía profesional estricta: es un punto de equilibrio perfecto para quienes quieren mantener su danza activa, pulir su técnica y seguir sintiendo que cada clase les aporta algo nuevo.

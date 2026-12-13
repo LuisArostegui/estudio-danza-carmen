@@ -32,9 +32,8 @@ closing:
   body: "Escríbenos y te informamos de los grupos disponibles y los horarios. Empieza a entrenar con cabeza. Tu danza lo va a notar."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: uso del nombre PBT (Progressing Ballet Technique) y formación del profesorado"
 ---
 
 ## Cómo trabajamos el acondicionamiento físico en nuestra escuela

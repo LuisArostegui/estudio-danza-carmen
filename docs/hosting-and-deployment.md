@@ -37,6 +37,8 @@ The following items cannot be safely inferred from public DNS or the repository:
 | Current hosting provider and plan | Existing hosting dashboard or invoices                                            | Required to know cancellation consequences and migration timing           | No                               |
 | Email account provider/access     | Mail provider dashboard for `dsmail.es` service                                   | Required to preserve MX/SPF and mailbox delivery                          | No                               |
 
+Owner answer (Elena, 2026-12-12): the domain is with Dayvo Sistemas, which appears to be both registrar and holder; the renewal date is unknown, and Dayvo currently controls DNS, hosting and mail. Elena will ask Dayvo for access when the site is ready.
+
 Because domain ownership and access are not confirmed, CD-7 should be referenced rather than closed until the owner verifies these administrative facts.
 
 ## CD-7 Status After Astro Foundation

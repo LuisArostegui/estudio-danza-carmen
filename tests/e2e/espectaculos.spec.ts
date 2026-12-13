@@ -225,6 +225,34 @@ test.describe("Espectáculos in the shared navigation", () => {
     await expect(entry).toHaveAttribute("aria-current", "page");
   });
 
+  test("the dropdown links each production to its section, in dossier order", async ({
+    page,
+  }) => {
+    // Elena (2026-12-12): one landing page; the menu may link every
+    // production to its section on that page.
+    await page.goto("/");
+    const item = page.locator("#site-navigation .site-nav__item").filter({
+      has: page.locator('[data-category-link][href="/espectaculos/"]'),
+    });
+    // The toggle is only displayed in the mobile menu.
+    await expect(item.locator("[data-submenu-toggle]")).toHaveAttribute(
+      "aria-label",
+      "Mostrar espectáculos",
+    );
+    const links = item.locator(".site-nav__child");
+    expect(await links.allTextContents()).toEqual(DOSSIER_ORDER);
+    expect(
+      await links.evaluateAll((items) =>
+        items.map((link) => link.getAttribute("href")),
+      ),
+    ).toEqual(productions.map((show) => `${PATH}#${show.slug}`));
+    // On the landing itself no section link claims to be the current page.
+    await page.goto(PATH);
+    await expect(
+      page.locator('#site-navigation .site-nav__child[aria-current="page"]'),
+    ).toHaveCount(0);
+  });
+
   test("Inicio → Espectáculos → Contacto", async ({ page }) => {
     await page.goto("/");
     const cta = page.getByRole("link", {

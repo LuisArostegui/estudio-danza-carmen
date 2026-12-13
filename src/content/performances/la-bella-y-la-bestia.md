@@ -6,6 +6,6 @@ summary: "Uno de los cuentos más queridos, convertido en un espectáculo de bal
 photo:
   pending: "Foto autorizada de La Bella y la Bestia"
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de La Bella y la Bestia (derechos y consentimiento del alumnado)"
+  - "Needs owner confirmation: fotos de La Bella y la Bestia (por recibir de Elena)"
   - "Needs owner confirmation: fecha y lugar de la representación"
 ---

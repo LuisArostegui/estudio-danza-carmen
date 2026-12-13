@@ -10,6 +10,10 @@ Keep high-resolution originals in Synology (`Web carmen danza/`), not here.
 | `aula-barra.jpg`               | Synology `imagenes/P1010014-scaled.jpg`                           | Same as above                                                                              | `home/inicio.md` · hero slide 3, card «Ballet para adultos», RAD block, Instagram tile 3; `activities/ballet-para-adultos.md` · hero; `pages/sobre-nosotros.md` · #instalaciones photo 1 |
 | `zapatillas-barra.jpg`         | Synology `imagenes/P1010236-scaled.jpg`                           | Same as above (no faces)                                                                   | `home/inicio.md` · hero slide 4, Instagram tile 4; `pages/sobre-nosotros.md` · #instalaciones photo 2                                                                                    |
 
+Rights (Elena, 2026-12-12): Elena took the photos she provides and holds
+written consent from everyone in them. She will send the rest organised by
+class. Do not reuse anything from the old carmendanza.es site.
+
 Private review for Elena: permission is set per photo in
 `review-approved.json` (file names). It is empty because no permission is
 confirmed yet, so `pnpm build:review` replaces every photo with a «Foto
@@ -31,7 +35,7 @@ or heading next to it already names it (decorative).
 ## Slots still waiting for an authorised photo
 
 Every slot below shows an identified «Foto pendiente» gap in the preview.
-Needs owner confirmation: which photos exist, with rights and consent.
+Needs owner confirmation: which photo goes in each slot (Elena sends them).
 
 | Priority | Screen                            | Slot (content file · field)                                                                                                                                                                                                              |
 | -------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

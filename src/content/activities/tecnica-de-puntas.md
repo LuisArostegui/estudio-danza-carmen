@@ -10,7 +10,7 @@ seoTitle: "Técnica de puntas – Clases por niveles en Granada para perfecciona
 # description condensed from the dossier intro: Needs owner confirmation
 description: "Clases de técnica de puntas pensadas para acompañarte tanto si das tus primeros pasos como si buscas perfeccionar fuerza, control y resistencia."
 subtitle: "¿Ya trabajas con puntas o estás a punto de empezar? Tenemos un grupo para ti."
-intro: "Las clases de técnica de puntas en Estudio de Danza Carmen están pensadas para acompañarte en esta parte tan importante del ballet clásico, tanto si estás dando tus primeros pasos como si buscas perfeccionar fuerza, control y resistencia. Trabajamos con varios niveles, adaptados al momento técnico de cada alumna, con sesiones específicas los viernes para centrarte en este trabajo de forma segura y progresiva."
+intro: "Las clases de técnica de puntas en Estudio de Danza Carmen están pensadas para acompañarte en esta parte tan importante del ballet clásico, tanto si estás dando tus primeros pasos como si buscas perfeccionar fuerza, control y resistencia. Trabajamos con varios niveles, adaptados al momento técnico de cada alumna, con sesiones específicas los jueves para centrarte en este trabajo de forma segura y progresiva."
 audience: "Tenemos alumnas que están empezando con sus primeras zapatillas, otras que ya llevan tiempo entrenando sobre puntas, y bailarinas adultas que retoman o continúan su formación."
 ctaLabel: "Consulta sin compromiso"
 photo:
@@ -24,7 +24,7 @@ benefits:
     body: "Trabajo personalizado, con grupos reducidos y profesoras que conocen tu evolución."
 faqs:
   - question: "¿Cómo se empieza con puntas?"
-    answer: "Sabemos que muchas alumnas esperan con ilusión ese momento. Pero también sabemos que empezar antes de tiempo puede ser perjudicial. Por eso, en nuestra escuela solo se empieza con puntas cuando la alumna tiene suficiente fortaleza en pies, tobillos, core y control postural. Es el equipo docente quien indica cuándo estás preparada. Te acompañamos desde el primer día, incluso ayudándote a elegir tus primeras zapatillas. Hacemos un fitting personalizado para asegurarnos de que encuentres el modelo que mejor se adapta a ti. Porque no hay dos pies iguales, y dar con el par adecuado marca la diferencia desde el primer paso."
+    answer: "Sabemos que muchas alumnas esperan con ilusión ese momento. Pero también sabemos que empezar antes de tiempo puede ser perjudicial. Por eso, en nuestra escuela solo se empieza con puntas cuando la alumna tiene suficiente fortaleza en pies, tobillos, core y control postural. Es el equipo docente quien indica cuándo estás preparada. Te acompañamos desde el primer día, incluso ayudándote a elegir tus primeras zapatillas. Hacemos asesoría de puntas y contamos con el conocimiento de la tienda Estrella Sánchez para que encuentres el modelo que mejor se adapta a ti. Porque no hay dos pies iguales, y dar con el par adecuado marca la diferencia desde el primer paso."
 why:
   title: "Por qué elegirnos"
   paragraphs:
@@ -35,10 +35,8 @@ closing:
   body: "Tanto si estás empezando como si llevas tiempo sobre ellas, tenemos un grupo para ti. Habla con tu profesora y te indicaremos cuál es el nivel adecuado."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento; menores con tutor)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: sesiones específicas los viernes"
-  - "Needs owner confirmation: fitting personalizado de zapatillas"
 ---
 
 ## ¿Qué se trabaja en la clase de técnica de puntas?

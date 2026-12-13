@@ -31,10 +31,8 @@ closing:
   body: "En Estudio de Danza Carmen te ofrecemos una clase de prueba sin compromiso para que tú y tu peque veáis si Pre Ballet es el lugar adecuado para seguir creciendo. Rellena el formulario y te informamos encantadas."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento; menores con tutor)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: edad 5–7 años en navegación y copy frente a 4–6 años en las palabras clave de 01"
-  - "Needs owner confirmation: «clase de prueba sin compromiso»"
 ---
 
 ## ¿Qué es Pre Ballet?

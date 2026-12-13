@@ -97,7 +97,9 @@ const isWithin = (href: string) => {
                       type="button"
                       aria-expanded="false"
                       aria-controls={panelId}
-                      aria-label={`Mostrar clases de ${item.label}`}
+                      aria-label={
+                        item.toggleLabel ?? `Mostrar clases de ${item.label}`
+                      }
                       data-submenu-toggle
                     >
                       <svg
@@ -123,7 +125,9 @@ const isWithin = (href: string) => {
                           class="site-nav__child"
                           href={child.href}
                           aria-current={
-                            isExact(child.href) ? "page" : undefined
+                            !child.href.includes("#") && isExact(child.href)
+                              ? "page"
+                              : undefined
                           }
                         >
                           {child.label}

@@ -5,7 +5,7 @@ title: "Estudio de Danza Carmen · Escuela de ballet en Granada"
 description: "Escuela de ballet clásico en Granada desde 1988. Clases para todas las edades y niveles, formación RAD y espectáculos propios."
 
 hero:
-  # Eyebrow comes from the reference screenshot, not from the Word file. Needs owner confirmation.
+  # Eyebrow comes from the reference screenshot; Elena kept it on 2026-12-12.
   eyebrow: "Ballet y danza en Granada · Desde 1988"
   title: "El ballet es nuestra historia. Queremos que forme parte de la tuya."
   body: "Desde 1988, enseñamos ballet clásico en Granada con una formación profesional, cercana y adaptada a todas las edades y niveles. Un lugar para descubrir la danza, disfrutarla y crecer con ella."
@@ -97,7 +97,7 @@ reasons:
 rad:
   accent: "Formación RAD"
   title: "Una formación reconocida internacionalmente"
-  lead: "En Estudio de Danza Carmen somos escuela preparadora oficial de la Royal Academy of Dance (RAD), una de las instituciones de enseñanza del ballet clásico más reconocidas del mundo."
+  lead: "En Estudio de Danza Carmen somos centro preparador y examinador oficial de la Royal Academy of Dance (RAD), una de las instituciones de enseñanza del ballet clásico más reconocidas del mundo."
   paragraphs:
     - "Ofrecemos a nuestro alumnado la posibilidad de preparar y realizar exámenes oficiales, obteniendo certificaciones que acreditan sus conocimientos y evolución en la danza."
     - "Nos sentimos muy orgullosas de acompañar a nuestras alumnas y alumnos durante este proceso y de ver cómo su esfuerzo y dedicación se reflejan en cada nuevo logro."
@@ -126,44 +126,46 @@ contact:
     - "Tanto si buscas una primera clase para tu peque como si quieres empezar a bailar, retomar tu formación o probar alguna de nuestras disciplinas, estaremos encantadas de conocerte."
     - "Cuéntanos qué estás buscando y te ayudaremos a encontrar la clase que mejor se adapte a ti."
 
-# Testimonials: there are no real reviews yet. Every slide stays pending until
-# an authorised review from the community is provided (Needs owner confirmation).
+# Testimonials: five reviews written up and supplied by Luis on 2026-12-13,
+# with Elena's permission to publish the school's positive reviews.
 testimonials:
   accent: "Testimonios"
   items:
-    - quote: "Espacio reservado para una reseña real de nuestra comunidad."
-      pending: true
-    - quote: "Espacio reservado para una reseña real de nuestra comunidad."
-      pending: true
-    - quote: "Espacio reservado para una reseña real de nuestra comunidad."
-      pending: true
-    - quote: "Espacio reservado para una reseña real de nuestra comunidad."
-      pending: true
-    - quote: "Espacio reservado para una reseña real de nuestra comunidad."
-      pending: true
+    - quote: "Esta academia fue una parte muy especial de mi infancia."
+      author: "Victoria García"
+      pending: false
+    - quote: "Mis hijas llevan muchos años en la academia y estamos encantadas. Son un equipo fantástico. Y cada espectáculo que montan, a cual más bonito."
+      author: "María Belen Martínez Molina"
+      pending: false
+    - quote: "Hace poco decidí apuntarme a Ballet para adultos y complementar así mis bases de baile… y no pude elegir mejor."
+      author: "Alejandro Viozquez"
+      pending: false
+    - quote: "Enseñan con una paciencia infinita y se nota que ponen mucho cariño en todo lo que hacen."
+      author: "MARÍA MONTEQUÍN FERNÁNDEZ"
+      pending: false
+    - quote: "Los años que he estado han sido inolvidables y me llevo muchísimos recuerdos de esta escuela."
+      author: "Laura García Pimentel"
+      pending: false
   photo:
     src: "../../assets/fotos/escenario-tutus-rosas.jpg"
     alt: ""
     focusDesktop: "50% 0%"
     focusMobile: "50% 0%"
 
-# Gift: Elena's eyebrow, title and subtitle (02 · Inicio). The body and the
-# button invite to ask until Elena confirms which vouchers exist. Her original
-# body: «En Estudio de Danza Carmen contamos con bonos regalo para disfrutar de
-# nuestras actividades, como los intensivos de sevillanas…» and button
-# «Descubre nuestros bonos regalo». Needs owner confirmation.
+# Gift: Elena's copy and button (02 · Inicio). The sevillanas voucher was
+# confirmed on 2026-12-12.
 gift:
   eyebrow: "Un regalo para disfrutar"
   title: "¿Y si este año regalas una experiencia para recordar?"
   subtitle: "Sorprende a alguien especial con un regalo diferente."
-  body: "Si quieres regalar danza, escríbenos y te contamos qué opciones tenemos para sorprender a esa persona especial."
+  body: "En Estudio de Danza Carmen contamos con bonos regalo para disfrutar de nuestras actividades, como los intensivos de sevillanas, una propuesta perfecta para aprender algo nuevo, compartir buenos momentos y llegar a las ferias sabiendo bailar."
   cta:
-    label: "Consulta las opciones de regalo"
+    label: "Descubre nuestros bonos regalo"
     href: "/regala-danza/"
 
 # Instagram strip: six decorative tiles. Two are still gaps until authorised photos exist.
 instagram:
-  # Needs owner confirmation: account handle taken from the WordPress site.
+  # Handle confirmed by Elena on 2026-12-12.
   handle: "@danza_carmen"
   href: "https://www.instagram.com/danza_carmen/"
   photos:

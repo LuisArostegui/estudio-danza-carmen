@@ -46,17 +46,19 @@ test.describe("/sobre-nosotros/ (review)", () => {
     await expect(page).toHaveURL(/#profesorado$/);
   });
 
-  test("names Carmen Sánchez as director and keeps unverified facts out of the copy", async ({
+  test("names the team and shows the figures Elena confirmed", async ({
     page,
   }) => {
     await page.goto(PATH);
     const team = page.locator("#profesorado");
-    await expect(
-      team.getByText("Carmen Sánchez", { exact: true }),
-    ).toBeVisible();
+    for (const name of [
+      "Carmen Sánchez Gómez",
+      "M.ª Isabel Iáñez Cantos",
+      "Rosa Ramos Risueño",
+    ])
+      await expect(team.getByText(name, { exact: true })).toBeVisible();
     await expect(team.getByText(/^Directora/)).toBeVisible();
-    // Unverified figures and awards stay out of the public copy (they are
-    // listed only in the private preview note).
+    // Confirmed by Elena on 2026-12-12 (dossier wording).
     const copy = (
       await page
         .locator("section.about-section, .about-hero__text, .about-closing")
@@ -66,9 +68,11 @@ test.describe("/sobre-nosotros/ (review)", () => {
       "Vive tu Sueño",
       "tres aulas",
       "más de 15 grupos",
-      "[Nombre de la profesora]",
+      "centro preparador y examinador oficial",
     ])
-      expect(copy).not.toContain(text);
+      expect(copy, text).toContain(text);
+    expect(copy).not.toContain("[Nombre de la profesora]");
+    expect(copy).not.toContain("escuela preparadora oficial");
   });
 
   test("closes the journey with Ballet, Contacto, RAD and Espectáculos links", async ({

@@ -6,6 +6,6 @@ summary: "Un clásico imprescindible del mundo del ballet. Hadas, princesas y un
 photo:
   pending: "Foto autorizada de La Bella Durmiente"
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de La Bella Durmiente (derechos y consentimiento del alumnado)"
+  - "Needs owner confirmation: fotos de La Bella Durmiente (por recibir de Elena)"
   - "Needs owner confirmation: fecha y lugar de la representación"
 ---

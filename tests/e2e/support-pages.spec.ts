@@ -37,22 +37,23 @@ test.describe("/examenes-rad/ (review)", () => {
     ).toBeVisible();
   });
 
-  test("keeps unconfirmed accreditation, venue and figures out of the copy", async ({
+  test("states the confirmed accreditation and RAD figures, not the venue", async ({
     page,
   }) => {
     await page.goto("/examenes-rad/");
     const copy = await publicCopy(page);
+    // Confirmed by Elena on 2026-12-12 (dossier wording).
     for (const text of [
-      "examinador oficial",
-      "centro preparador",
-      "230.000",
-      "80 países",
+      "centro preparador y examinador oficial",
+      "primera academia de Granada",
       "1920",
-      "en nuestra escuela",
-      "30 y 40 minutos",
-      "primera academia",
+      "más de 80 países",
+      "230.000",
+      "entre 30 y 40 minutos",
     ])
-      expect(copy, text).not.toContain(text);
+      expect(copy, text).toContain(text);
+    // She asked not to publish the exam venue or calendar.
+    expect(copy).not.toContain("se realizan en nuestra escuela");
   });
 });
 
@@ -97,7 +98,7 @@ test.describe("/cursos/ (review)", () => {
 });
 
 test.describe("/regala-danza/ (review)", () => {
-  test("is informative with a consulta CTA and no invented terms", async ({
+  test("presents the confirmed sevillanas voucher with a consulta CTA", async ({
     page,
   }) => {
     await page.goto("/regala-danza/");
@@ -106,12 +107,13 @@ test.describe("/regala-danza/ (review)", () => {
       page.locator('.info-closing a[href="/contacto/"]'),
     ).toBeVisible();
     const copy = await publicCopy(page);
-    expect(copy).not.toMatch(/€|validez de|caduca/i);
-    // No voucher is confirmed yet: the page invites to ask, it offers nothing.
-    expect(copy).not.toMatch(
-      /contamos con bonos|bonos regalo|regalar una plaza/i,
-    );
-    expect(copy).toContain("Escríbenos");
+    // Confirmed by Elena on 2026-12-12: 12-class intensive, 120 €,
+    // collected at the school, issue and expiry dates on the voucher.
+    expect(copy).toContain("contamos con bonos regalo");
+    expect(copy).toContain("12 clases");
+    expect(copy).toContain("120 €");
+    expect(copy).toMatch(/recoge en la escuela/i);
+    expect(copy).toMatch(/fecha de caducidad/i);
   });
 });
 

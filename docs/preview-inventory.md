@@ -14,6 +14,36 @@ adds 768 px (and 1024 px for the home hero).
 PDF references: `00` = «Estructura y desarrollo web», `01` = «Instrucciones
 menú», `02` = «Menú». Page numbers are counted from each PDF's cover.
 
+## Elena's answers · 2026-12-12 (#31)
+
+Source: Synology `Web carmen danza/Respuestas_cuestionario_web_Estudio_Danza_Carmen.docx`.
+Her rule: the dossier is authoritative; use its wording without asking again.
+Pages stay in `review`; she has not signed off any screen yet.
+
+Applied on branch `content/elena-answers`:
+
+- Ages and groups from the dossier: Diverballet 3–4, Pre Ballet 5–7, Ballet
+  junior 8–15 (Ballet 1–5), Nivel medio 15–18.
+- «Más de 35 años» everywhere; «más de 15 grupos», «tres aulas» and the three
+  Vive tu Sueño awards (no years) restored.
+- RAD: «centro preparador y examinador oficial», «primera academia de Granada
+  titulada por la RAD», RAD figures and exam length. Exam venue and calendar
+  stay out, as she asked.
+- Team: Carmen Sánchez Gómez, M.ª Isabel Iáñez Cantos, Rosa Ramos Risueño.
+- Trial class «sin compromiso» (not free). Técnica de puntas on Thursdays with
+  pointe-shoe advice. Conservatory preparation not highlighted.
+- Regala danza and Inicio: sevillanas voucher (12 clases, 120 €, issue and
+  expiry date, beneficiary name, collected at the school).
+- Planes los viernes start in the 2027-2028 school year; «¿Cómo funciona?»
+  restored. Sevillanas «Regala sevillanas» section restored.
+- Map, phones, Instagram, hero eyebrow and Montserrat headline confirmed.
+- Photos: Elena is the photographer and holds written consent for every photo
+  she sends. She still has to send them, organised by class.
+
+Still open (owner checklist below): photos and logo, weekly timetable, next
+sevillanas intensive, courses, production dates/places, Google review texts,
+mailbox, privacy text and data controller, domain access (Dayvo Sistemas).
+
 ## Visual close · 2026-11-19 (#30 photos, #32 responsive)
 
 **Elena's approval:** none received yet. No page changed status and no
@@ -124,20 +154,18 @@ NVDA), and real 200 % zoom with the browser's own zoom control.
 
 ## Owner checklist (Elena / Luis)
 
-1. Photo permissions: production photos, class photos, teachers, classrooms,
-   minors' guardian consent.
-2. Team: names, roles and portraits besides Carmen Sánchez.
-3. Facilities: number of rooms, photos of rooms and reception.
-4. Ages and current offer for every ballet group.
-5. RAD accreditation wording and exam venue.
-6. Weekly timetable.
-7. Courses and workshops.
-8. Gift vouchers: types, price, validity, delivery, redemption.
-9. Reviews: five authorised Google reviews.
-10. Map pin, WhatsApp and phone.
-11. Mailbox and form delivery provider.
-12. Legal texts.
-13. Cached preview captures (open): the capture branch from the visual-close
-    PR was deleted, but its commit is still served by SHA without signing in.
-    Luis asks GitHub Support to purge it (commit id in the private session
-    notes, not in this repo). Keep open while photo consent is pending.
+Updated with Elena's answers of 2026-12-12.
+
+1. Photos: Elena sends the folder organised by class, plus productions,
+   team portraits, history gallery and logo (rights and consent confirmed).
+2. Weekly timetable and open groups for the 19 activities.
+3. Next sevillanas intensive date.
+4. Courses and workshops: none planned yet.
+5. Production dates, places and the Orquesta Clásica de Granada collaboration
+   (Elena sends them with the photos).
+6. Reviews: copy the positive Google reviews (permission given).
+7. Mailbox that receives the form enquiries.
+8. Data controller identity, privacy text and message retention.
+9. Domain `carmendanza.es`: registrar and holder appear to be Dayvo Sistemas;
+   renewal date unknown; Elena asks Dayvo for DNS, hosting and mail access.
+10. Cached preview captures (open): purge request to GitHub Support.
