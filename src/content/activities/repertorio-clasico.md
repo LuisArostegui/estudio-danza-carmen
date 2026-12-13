@@ -31,11 +31,9 @@ closing:
   title: "¿Te gustaría probar?"
   body: "Si ya tienes nivel técnico y te apetece bailar repertorio, prepararte para concursos o simplemente seguir profundizando en lo que te apasiona, esta clase es para ti."
 # Needs owner confirmation (shown only in the private preview):
-# Vive tu Sueño sentence removed from the body until the awards are confirmed.
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento; menores con tutor)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: «hemos ganado tres veces» el certamen nacional Vive tu Sueño (años y categorías)"
 ---
 
 ## ¿Qué se aprende en las clases de repertorio clásico?
@@ -47,5 +45,7 @@ Además de practicar, también aprendemos el contexto escénico, la historia del
 ## Preparación para concursos
 
 También usamos el repertorio para preparar alumnas y alumnos que se presentan a concursos y muestras coreográficas.
+
+En Estudio de Danza Carmen hemos participado en varias ediciones del certamen nacional Vive tu Sueño, y nos enorgullece decir que hemos ganado tres veces, gracias al esfuerzo del alumnado y el trabajo en escena.
 
 Quienes quieren ir más allá y enfrentarse a un escenario con público y jurado, encuentran en esta clase el espacio para prepararse con acompañamiento, confianza y visión artística real.

@@ -6,6 +6,6 @@ summary: "Una historia llena de imaginación, música y personajes inolvidables.
 photo:
   pending: "Foto autorizada de Mary Poppins"
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de Mary Poppins (derechos y consentimiento del alumnado)"
+  - "Needs owner confirmation: fotos de Mary Poppins (por recibir de Elena)"
   - "Needs owner confirmation: fecha y lugar de la representación"
 ---

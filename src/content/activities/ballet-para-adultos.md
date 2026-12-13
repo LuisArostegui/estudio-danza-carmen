@@ -32,7 +32,7 @@ gallery:
 why:
   title: "Por qué elegirnos"
   paragraphs:
-    - "En Estudio de Danza Carmen llevamos más de 30 años haciendo que la danza sea accesible a todas las edades. Fuimos de las primeras escuelas de Granada en abrir clases para adultos, y hoy seguimos mejorando con grupos reales, con personas reales."
+    - "En Estudio de Danza Carmen llevamos más de 35 años haciendo que la danza sea accesible a todas las edades. Fuimos de las primeras escuelas de Granada en abrir clases para adultos, y hoy seguimos mejorando con grupos reales, con personas reales."
     - "Sabemos enseñar con paciencia, sin juicios, con estructura y con cariño. Aquí nadie llega tarde: el ballet empieza cuando tú quieras. Y si te animas, también podrás participar en nuestros espectáculos."
 closing:
   title: "¿Te animas a probar?"
@@ -41,13 +41,6 @@ closing:
 pendingFacts:
   - "Grupos abiertos ahora mismo, sobre todo de iniciación"
   - "Días y horas de los turnos de mañana y tarde"
-  - "Niveles: «desde iniciación absoluta hasta intermedio»"
-  - "Edad mínima: «a partir de 18 años, sin límite de edad»"
-  - "Cómo es una sesión (barra, centro, duración): no está en el dossier"
-  - "Preguntas frecuentes generales y de esta clase: no están en el dossier"
-  - "«Fuimos de las primeras escuelas de Granada en abrir clases para adultos»"
-  - "«Más de 30 años» aquí frente a «más de 35 años» en la portada"
-  - "Grupos de adultos jóvenes para estudiantes de la UGR"
   - "Texto del botón «Consulta sin compromiso» (propuesto)"
   - "¿La foto del aula con barra es de un grupo de adultos? Si no, falta una foto de esa clase"
   - "Fotos autorizadas de la clase de adultos para la galería"

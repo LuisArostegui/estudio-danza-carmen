@@ -6,6 +6,6 @@ summary: "Un viaje a un mundo donde todo es posible. Nuestra adaptación de Alic
 photo:
   pending: "Foto autorizada de Alicia en el País de las Maravillas"
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de Alicia en el País de las Maravillas (derechos y consentimiento del alumnado)"
+  - "Needs owner confirmation: fotos de Alicia en el País de las Maravillas (por recibir de Elena)"
   - "Needs owner confirmation: fecha y lugar de la representación"
 ---

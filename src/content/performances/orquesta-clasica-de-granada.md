@@ -6,7 +6,7 @@ summary: "La música y la danza se encuentran sobre el escenario. Nuestra colabo
 photo:
   pending: "Foto autorizada de Orquesta Clásica de Granada"
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de Orquesta Clásica de Granada (derechos y consentimiento del alumnado)"
+  - "Needs owner confirmation: fotos de Orquesta Clásica de Granada (por recibir de Elena)"
   - "Needs owner confirmation: fecha y lugar de la representación"
   - "Needs owner confirmation: formato de la colaboración con la Orquesta Clásica de Granada"
 ---

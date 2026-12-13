@@ -31,9 +31,8 @@ closing:
   body: "Escríbenos y te contamos horarios, grupos y nivel de intensidad según lo que estés buscando. Estaremos encantadas de ayudarte a empezar."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: «profesoras cualificadas en pilates»"
 ---
 
 ## Cómo son las clases de pilates

@@ -32,9 +32,8 @@ closing:
   body: "Escríbenos y te informamos de los grupos disponibles. Te esperamos para que empieces a moverte, disfrutar y compartir la experiencia."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: estilos que se enseñan ahora (pasodoble, vals, bachata, chachachá, merengue, tango)"
 ---
 
 ## Cómo son las clases de bailes de salón y qué puedes encontrar en ellas

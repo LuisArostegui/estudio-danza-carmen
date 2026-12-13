@@ -32,7 +32,7 @@ closing:
   body: "Rellena el formulario y te contamos los horarios y grupos disponibles. Te esperamos para que empieces a moverte desde otro lugar."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
 ---
 

@@ -187,4 +187,4 @@ phone numbers, messages, IP addresses or secrets.
 - Acceptance of Resend's 30-day data retention, and its disclosure in the privacy text.
 - Cloudflare and Resend account owners, and the Turnstile hostnames to allow.
 - Rate-limit threshold for `CONTACT_RATE_LIMITER`.
-- Whether `actividad` (the activity selector) stays required.
+- Resolved 2026-12-12: the dossier drafts include the «Clase o disciplina de interés» selector, so `actividad` stays.

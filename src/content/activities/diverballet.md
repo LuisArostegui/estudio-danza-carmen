@@ -25,19 +25,15 @@ benefits:
 why:
   title: "Por qué elegir el Estudio de Danza Carmen"
   paragraphs:
-    - "En nuestra escuela, la danza es para todos y todas, sin importar la edad, el nivel o la experiencia previa. Con más de 30 años de trayectoria en Granada, ofrecemos un entorno cuidado, donde cada peque es escuchado, acompañado y animado a crecer a su ritmo."
+    - "En nuestra escuela, la danza es para todos y todas, sin importar la edad, el nivel o la experiencia previa. Con más de 35 años de trayectoria en Granada, ofrecemos un entorno cuidado, donde cada peque es escuchado, acompañado y animado a crecer a su ritmo."
     - "Nuestro equipo está especializado en ballet infantil, y trabajamos desde el cariño, el respeto y la inclusión. Clases reducidas, adaptadas y enfocadas en que cada alumno y alumna disfrute mientras aprende, construyendo los primeros lazos con el arte y el movimiento."
 closing:
   title: "¿Quieres probar una clase?"
-  body: "Si crees que Diverballet puede ser la primera experiencia artística de tu hijo o hija, estaremos encantadas de conoceros. Rellena el siguiente formulario y te contactaremos para darte toda la información y reservar una clase de prueba."
+  body: "Si crees que Diverballet puede ser la primera experiencia artística de tu hijo o hija, estaremos encantadas de conoceros. Rellena el siguiente formulario y te contactaremos para darte toda la información y reservar una clase de prueba sin compromiso."
 # Needs owner confirmation (shown only in the private preview):
-# «gratuita» removed from the closing until the free trial is confirmed.
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento; menores con tutor)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: edad 3–4 años (las palabras clave de 01 dicen «3 años»)"
-  - "Needs owner confirmation: «clase de prueba gratuita»"
-  - "Needs owner confirmation: «más de 30 años» frente a «más de 35 años» de la portada"
 ---
 
 ## ¿Qué es Diverballet?

@@ -32,10 +32,8 @@ closing:
   body: "Cuéntanos en qué momento estás y te orientamos sobre el grupo que mejor se adapta a ti. Estaremos encantadas de acompañarte. Porque moverse, cuidarse y sentirse bien es algo que te pertenece."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: «profesorado cualificado en pilates, entrenamiento personal, salud de la mujer y acondicionamiento físico femenino»"
-  - "Needs owner confirmation: clases durante el embarazo (requisitos médicos)"
 ---
 
 ## Cómo es la clase de salud para la mujer

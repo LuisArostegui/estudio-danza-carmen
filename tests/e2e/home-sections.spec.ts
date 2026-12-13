@@ -67,26 +67,24 @@ test("home reasons show four distinct ballet illustrations in order", async ({
 });
 
 test.describe("home testimonials", () => {
-  test("while every review is a placeholder: one slide, no controls, no fake numbering, no autoplay", async ({
+  test("shows the five published reviews with their authors and no placeholder", async ({
     page,
   }) => {
-    await page.clock.install();
+    // Reviews supplied by Luis on 2026-12-13 (src/content/home/inicio.md).
     await page.goto("/");
-    await expect(slides(page)).toHaveCount(1);
-    await expect(slides(page).first()).toContainText(
-      "Reseña pendiente de incorporar",
-    );
+    await expect(slides(page)).toHaveCount(5);
     const section = testimonials(page);
-    for (const name of [
-      "Reseña anterior",
-      "Reseña siguiente",
-      /^Ir a la reseña/,
-    ]) {
-      await expect(section.getByRole("button", { name })).toHaveCount(0);
-    }
-    await expect(section).not.toContainText(/Reseña \d+ de \d+/);
-    await page.clock.runFor(30000);
-    expect(await activeIndex(page)).toBe(0);
+    await expect(section).not.toContainText("Reseña pendiente de incorporar");
+    for (const author of [
+      "Victoria García",
+      "María Belen Martínez Molina",
+      "Alejandro Viozquez",
+      "MARÍA MONTEQUÍN FERNÁNDEZ",
+      "Laura García Pimentel",
+    ])
+      await expect(section.locator("footer", { hasText: author })).toHaveCount(
+        1,
+      );
   });
 
   test("when two or more real reviews exist the carousel navigates with one active, inert elsewhere", async ({
@@ -140,11 +138,11 @@ test.describe("home gift and Instagram", () => {
     const cta = page.getByTestId("home-gift").getByRole("link");
     await expect(cta).toHaveCount(1);
     await expect(cta).toHaveAttribute("href", "/regala-danza/");
-    // Until Elena confirms the vouchers, Inicio invites to ask instead of
-    // announcing them.
+    // Elena confirmed the sevillanas voucher (2026-12-12): her 02 · Inicio
+    // copy and button are back.
     const gift = page.getByTestId("home-gift");
-    await expect(cta).toHaveText(/Consulta las opciones de regalo/i);
-    await expect(gift).not.toContainText("contamos con bonos regalo");
+    await expect(cta).toHaveText(/Descubre nuestros bonos regalo/i);
+    await expect(gift).toContainText("contamos con bonos regalo");
     // The target page now exists (in review), so no «Próximamente» label.
     await expect(page.getByTestId("home-gift")).not.toContainText(
       "Próximamente",

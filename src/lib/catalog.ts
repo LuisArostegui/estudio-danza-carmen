@@ -66,7 +66,11 @@ export type MenuLink = {
   status: "complete" | "pending" | "review";
 };
 
-export type MenuItem = MenuLink & { children?: MenuLink[] };
+export type MenuItem = MenuLink & {
+  children?: MenuLink[];
+  /** Accessible name of the submenu toggle. */
+  toggleLabel?: string;
+};
 
 /** The six header entries from Elena's navigation brief. */
 export async function getSiteNavigation(): Promise<MenuItem[]> {
@@ -86,16 +90,31 @@ export async function getSiteNavigation(): Promise<MenuItem[]> {
       })),
   }));
 
-  const direct: MenuItem[] = directPages.map(({ label, href }) => ({
-    label,
-    href,
-    status: directPageStatus(href),
-  }));
+  const shows = (await getCollection("performances")).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  const direct: MenuItem[] = directPages.map(({ label, href }) => {
+    const status = directPageStatus(href);
+    // Elena (2026-12-12): Espectáculos stays one landing page; its dropdown
+    // links every production to its section there.
+    if (href !== "/espectaculos/") return { label, href, status };
+    return {
+      label,
+      href,
+      status,
+      toggleLabel: "Mostrar espectáculos",
+      children: shows.map((show) => ({
+        label: show.data.title,
+        href: `${href}#${show.id}`,
+        status,
+      })),
+    };
+  });
 
   return [...families, ...direct];
 }
 
-/** Header entries without a dropdown, in Elena's order (01 · §2). */
+/** Header entries after the class families, in Elena's order (01 · §2). */
 export const directPages = [
   { label: "Espectáculos", href: "/espectaculos/" },
   { label: "Exámenes RAD", href: "/examenes-rad/" },

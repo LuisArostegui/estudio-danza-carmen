@@ -18,17 +18,15 @@ photo:
 why:
   title: "Por qué elegir el Estudio de Danza Carmen"
   paragraphs:
-    - "Sabemos lo que significa prepararse en serio. Llevamos más de 30 años ayudando a alumnas a entrar en conservatorios, aprobar exámenes internacionales y brillar en concursos."
+    - "Sabemos lo que significa prepararse en serio. Llevamos más de 35 años ayudando a alumnas a entrar en conservatorios, aprobar exámenes internacionales y brillar en concursos."
     - "En estas sesiones no hay fórmulas mágicas. Hay técnica, acompañamiento y trabajo honesto. Te exigiremos, sí, pero con respeto, claridad y toda nuestra atención."
 closing:
   title: "¿Quieres reservar una?"
   body: "Cuéntanos tu objetivo y valoramos si este formato es lo que necesitas. Si estás lista para dar un salto, aquí estamos para ayudarte a tomar impulso."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de esta clase (derechos y consentimiento; menores con tutor)"
+  - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
   - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
-  - "Needs owner confirmation: «máximo tres personas»"
-  - "Needs owner confirmation: «ayudando a alumnas a entrar en conservatorios, aprobar exámenes internacionales y brillar en concursos»"
 ---
 
 ## ¿Qué son las sesiones privadas?

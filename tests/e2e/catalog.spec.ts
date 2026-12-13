@@ -127,7 +127,10 @@ test.describe("catalogue", () => {
     page,
   }) => {
     await page.goto("/");
-    const children = page.locator("#site-navigation .site-nav__child");
+    // Class fichas only: Espectáculos has its own section links.
+    const children = page.locator(
+      '#site-navigation .site-nav__child:not([href^="/espectaculos/"])',
+    );
     await expect(children).toHaveCount(19);
     await expect(page.locator(".site-nav__pending")).toHaveCount(0);
     const hrefs = await children.evaluateAll((items) =>
@@ -158,13 +161,15 @@ test.describe("catalogue", () => {
     );
   });
 
-  for (const path of [
-    "/clases-de-ballet-granada/ballet-junior/",
-    "/clases-de-ballet-granada/ballet-nivel-medio/",
+  // Ages from the dossier, confirmed by Elena on 2026-12-12.
+  for (const [path, age] of [
+    [
+      "/clases-de-ballet-granada/ballet-junior/",
+      "desde los 8 hasta los 15 años",
+    ],
+    ["/clases-de-ballet-granada/ballet-nivel-medio/", "entre 15 y 18 años"],
   ]) {
-    test(`${path} describes the group by level, not by unconfirmed ages`, async ({
-      page,
-    }) => {
+    test(`${path} states the dossier age range`, async ({ page }) => {
       await page.goto(path);
       const visible = (
         await page
@@ -173,15 +178,14 @@ test.describe("catalogue", () => {
           )
           .allTextContents()
       ).join(" ");
-      expect(visible).not.toMatch(/\b\d{1,2}\s*(?:a|y|–|-)\s*\d{1,2} años/);
-      expect(await page.title()).not.toMatch(/\d+ (?:a|–) \d+ años/);
+      expect(visible).toContain(age);
       await expect(page.getByTestId("activity-audience")).toContainText(
         "Escríbenos",
       );
     });
   }
 
-  test("Viernes is an informative ficha with no past calendar claim", async ({
+  test("Viernes announces the 2027-2028 start and no past date", async ({
     page,
   }) => {
     await page.goto("/otras-disciplinas/planes-en-granada-los-viernes/");
@@ -191,7 +195,10 @@ test.describe("catalogue", () => {
         .allTextContents()
     ).join(" ");
     expect(copy).not.toContain("septiembre de 2026");
-    expect(copy).not.toMatch(/reservar tu viernes|cada mes publicamos/i);
+    expect(copy).toContain("2027-2028");
+    // Future activity: described in the future tense, not as running now.
+    expect(copy).toContain("Se reservará por clase");
+    expect(copy).not.toMatch(/Cada semana ofrecemos|Cada mes publicamos/);
     await expect(page.getByTestId("activity-cta")).toHaveAttribute(
       "href",
       /\/contacto\//,

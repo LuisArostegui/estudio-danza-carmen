@@ -61,7 +61,8 @@ expectedMenu.forEach(([label, href], index) => {
 
 // Each family has a separate chevron button and its own panel.
 const toggles = (html.match(/<button[^>]*data-submenu-toggle/g) ?? []).length;
-expect(toggles === 3, `expected 3 submenu toggle buttons, found ${toggles}`);
+// Three class families plus Espectáculos (Elena, 2026-12-12).
+expect(toggles === 4, `expected 4 submenu toggle buttons, found ${toggles}`);
 expect(
   html.includes('aria-label="Mostrar clases de Clases de ballet"'),
   "ballet chevron button label",

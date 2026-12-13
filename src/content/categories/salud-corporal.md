@@ -2,7 +2,7 @@
 # Salud corporal landing. Status review (noindex) until Elena signs it off.
 # subtitle: Elena's Home card text (02 · «Nuestras clases»).
 # intro, presentation and form: proposals assembled from the dossier pages of
-# each class (00 · pp. 36–42). Needs owner confirmation.
+# each class (00 · pp. 36–42), accepted by Elena on 2026-12-12.
 title: "Salud corporal en Granada"
 menuLabel: "Salud corporal"
 family: salud
@@ -27,7 +27,5 @@ form:
   title: "¿Quieres empezar a cuidarte?"
   body: "Cuéntanos qué buscas y en qué momento estás, y te orientamos sobre la clase y el grupo que mejor se adaptan a ti."
 pendingFacts:
-  - "Needs owner confirmation: introducción, bloque «Por qué cuidarte con nosotras» y título del formulario (propuestos a partir de las fichas del dossier)"
-  - "Needs owner confirmation: foto representativa de la categoría y de cada clase"
-  - "Needs owner confirmation: título SEO y metadescripción"
+  - "Needs owner confirmation: foto representativa de la categoría y de cada clase (por recibir de Elena)"
 ---

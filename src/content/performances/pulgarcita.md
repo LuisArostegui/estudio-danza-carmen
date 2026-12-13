@@ -6,6 +6,6 @@ summary: "El conocido cuento de una niña diminuta que descubre un mundo lleno d
 photo:
   pending: "Foto autorizada de Pulgarcita"
 pendingFacts:
-  - "Needs owner confirmation: fotos autorizadas de Pulgarcita (derechos y consentimiento del alumnado)"
+  - "Needs owner confirmation: fotos de Pulgarcita (por recibir de Elena)"
   - "Needs owner confirmation: fecha y lugar de la representación"
 ---
