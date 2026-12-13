@@ -25,7 +25,12 @@ const pendingFacts = [
   ...page.pendingFacts,
   ...productions.flatMap((item) =>
     item.data.pendingFacts.filter(
-      (fact) => !/fotos autorizadas de|fecha y lugar de la/.test(fact),
+      // The page-level note already covers photos, dates, places and the
+      // orchestra collaboration.
+      (fact) =>
+        !/fotos de .* \(por recibir de Elena\)|fecha y lugar de la|formato de la colaboración/.test(
+          fact,
+        ),
     ),
   ),
 ];

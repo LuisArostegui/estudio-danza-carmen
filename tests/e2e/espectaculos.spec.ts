@@ -225,6 +225,15 @@ test.describe("Espectáculos in the shared navigation", () => {
     await expect(entry).toHaveAttribute("aria-current", "page");
   });
 
+  test("the private preview note lists each pending fact once", async ({
+    page,
+  }) => {
+    await page.goto(PATH);
+    const facts = page.locator(".shows-intro__note li");
+    // The page-level note already covers photos, dates and places.
+    await expect(facts).toHaveCount(1);
+  });
+
   test("the dropdown links each production to its section, in dossier order", async ({
     page,
   }) => {

@@ -2,6 +2,9 @@
 # Copy: dossier 00 · «Exámenes Oficiales de la RAD» (pp. 52–54), literal.
 # Elena confirmed the designation, the figures and «primera academia de
 # Granada» on 2026-12-12, and asked to leave the exam venue and calendar out.
+# Corrected against RAD sources (PR #81 review): ~210,000 exams in 2024-25
+# (Annual Report 2025, p. 38) and timings that vary by grade and group size
+# (RAD «Timings», 2024-04-03), so «230.000» and «30–40 minutos» were replaced.
 # Status review (noindex).
 title: "Exámenes RAD"
 # seoTitle / description: built from the dossier local SEO strategy.
@@ -16,7 +19,7 @@ sections:
   - id: "que-es-la-rad"
     title: "¿Qué es la Royal Academy of Dance (RAD)?"
     paragraphs:
-      - "La Royal Academy of Dance es una de las instituciones más prestigiosas en la educación de la danza clásica a nivel mundial. Fundada en 1920 en el Reino Unido, hoy está presente en más de 80 países formando a miles de bailarines cada año. Gracias a su rigor académico y excelencia pedagógica, obtener una titulación de la RAD es considerado un estándar de calidad reconocido globalmente. Cada año, más de 230.000 candidatos en todo el mundo se presentan a sus exámenes, reflejando el enorme alcance e influencia de este sistema formativo."
+      - "La Royal Academy of Dance es una de las instituciones más prestigiosas en la educación de la danza clásica a nivel mundial. Fundada en 1920 en el Reino Unido, hoy está presente en más de 80 países formando a miles de bailarines cada año. Gracias a su rigor académico y excelencia pedagógica, obtener una titulación de la RAD es considerado un estándar de calidad reconocido globalmente. Cada año, más de 200.000 candidatos en todo el mundo se presentan a sus exámenes, reflejando el enorme alcance e influencia de este sistema formativo."
   - id: "valor"
     title: "El valor de los exámenes y titulaciones RAD"
     paragraphs:
@@ -34,7 +37,7 @@ sections:
       - title: "Niveles progresivos"
         body: "Los niveles se estructuran de forma progresiva y reconocida en todo el mundo: desde Pre-Primary y Primary, pasando por los Grades 1 al 8, hasta los Vocational Grades para estudiantes avanzadas. Cada etapa está diseñada para fomentar un desarrollo técnico y artístico sólido y ordenado."
       - title: "El día del examen"
-        body: "Cada bailarina se presenta ante un examinador externo enviado por la Royal Academy of Dance, vestida con la indumentaria reglamentaria. La prueba dura entre 30 y 40 minutos y puede hacerse individualmente o en grupos pequeños, según el nivel. Durante el examen se evalúan ejercicios técnicos de barra y centro, repertorio, expresión artística, musicalidad y, según el grado, incluso teoría básica o danzas de carácter."
+        body: "Cada bailarina se presenta ante un examinador externo enviado por la Royal Academy of Dance, vestida con la indumentaria reglamentaria. La prueba puede hacerse individualmente o en grupos pequeños, y su duración depende del grado y del número de alumnas que se examinan juntas. Durante el examen se evalúan ejercicios técnicos de barra y centro, repertorio, expresión artística, musicalidad y, según el grado, incluso teoría básica o danzas de carácter."
       - title: "Informe y certificado"
         body: "Tras el examen, la RAD emite un informe personalizado con observaciones pedagógicas y otorga un certificado oficial con la calificación: Aprobado, Mérito o Distinción. Un reconocimiento que avala el trabajo realizado y marca un antes y un después en la trayectoria de cada alumna."
   - id: "por-que"

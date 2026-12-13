@@ -27,7 +27,8 @@ Applied on branch `content/elena-answers`:
 - «Más de 35 años» everywhere; «más de 15 grupos», «tres aulas» and the three
   Vive tu Sueño awards (no years) restored.
 - RAD: «centro preparador y examinador oficial», «primera academia de Granada
-  titulada por la RAD», RAD figures and exam length. Exam venue and calendar
+  titulada por la RAD» and RAD figures (exam count and timings corrected
+  against RAD sources in the PR #81 review). Exam venue and calendar
   stay out, as she asked.
 - Team: Carmen Sánchez Gómez, M.ª Isabel Iáñez Cantos, Rosa Ramos Risueño.
 - Trial class «sin compromiso» (not free). Técnica de puntas on Thursdays with

@@ -40,7 +40,7 @@ pendingFacts:
 
 ## ¿Qué significa “ballet por niveles”?
 
-Nuestro programa está dividido en cinco niveles (Ballet 1 a Ballet 5). Esta etapa marca el paso del ballet infantil a una formación más técnica y estructurada, pero siempre desde un enfoque amable, respetuoso e inclusivo.
+Nuestro programa está dividido en cinco niveles (Ballet 1 a Ballet 5), que abarcan desde los 8 hasta los 15 años aproximadamente. Esta etapa marca el paso del ballet infantil a una formación más técnica y estructurada, pero siempre desde un enfoque amable, respetuoso e inclusivo.
 
 En cada curso se trabajan contenidos acordes al nivel esperado según el sistema RAD y el conservatorio, incluyendo:
 

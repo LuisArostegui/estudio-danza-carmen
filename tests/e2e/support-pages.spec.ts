@@ -48,10 +48,14 @@ test.describe("/examenes-rad/ (review)", () => {
       "primera academia de Granada",
       "1920",
       "más de 80 países",
-      "230.000",
-      "entre 30 y 40 minutos",
+      // RAD 2024-25 annual report: about 210,000 exams delivered.
+      "más de 200.000",
+      // Official timings vary by grade and group size (20 to 60+ minutes).
+      "depende del grado y del número de alumnas",
     ])
       expect(copy, text).toContain(text);
+    for (const wrong of ["230.000", "entre 30 y 40 minutos"])
+      expect(copy, wrong).not.toContain(wrong);
     // She asked not to publish the exam venue or calendar.
     expect(copy).not.toContain("se realizan en nuestra escuela");
   });

@@ -1,17 +1,17 @@
 ---
-# Copy: dossier 00 · pages 49–51. Literal text; status review (noindex) until Elena signs it off.
-# Informative preview: no current calendar; CTA goes to Contacto.
+# Copy: dossier 00 · pages 49–51, in the future tense: the activity starts in
+# the 2027-2028 school year (Elena, 2026-12-12). Status review (noindex).
 title: "Planes en Granada los viernes"
 menuLabel: "Planes en Granada los viernes"
 family: otras
 order: 6
 status: review
-summary: "Cada viernes por la tarde, un plan distinto. Sin compromiso, sin experiencia previa, solo ganas de pasarlo bien."
+summary: "A partir del curso 2027-2028, cada viernes por la tarde, un plan distinto. Sin compromiso, sin experiencia previa, solo ganas de pasarlo bien."
 seoTitle: "Planes en Granada los viernes: clases para disfrutar, moverte y probar algo diferente"
 # description condensed from the dossier intro: Needs owner confirmation
 description: "Planes originales en Granada los viernes por la tarde, abiertos a todo el mundo, para venir a desconectar, reírte y moverte con buen ambiente."
-subtitle: "Cada viernes por la tarde, un plan distinto. Sin compromiso, sin experiencia previa, solo ganas de pasarlo bien."
-intro: "¿Buscando qué hacer en Granada un viernes? En el Estudio de Danza Carmen hemos creado una propuesta diferente: planes originales en Granada los viernes por la tarde, abiertos a todo el mundo, para venir a desconectar, reírte y moverte con buen ambiente. Cada semana ofrecemos una clase distinta: desde danza urbana hasta sevillanas, barre, bailes de salón, danza contemporánea y más. Una experiencia para regalar, venir con amigos o lanzarte a probar algo nuevo tú solo/a."
+subtitle: "A partir del curso 2027-2028, cada viernes por la tarde, un plan distinto. Sin compromiso, sin experiencia previa, solo ganas de pasarlo bien."
+intro: "¿Buscando qué hacer en Granada un viernes? En el Estudio de Danza Carmen estamos preparando una propuesta diferente para el curso 2027-2028: planes originales en Granada los viernes por la tarde, abiertos a todo el mundo, para venir a desconectar, reírte y moverte con buen ambiente. Cada semana ofreceremos una clase distinta: desde danza urbana hasta sevillanas, barre, bailes de salón, danza contemporánea y más. Una experiencia para regalar, venir con amigos o lanzarte a probar algo nuevo tú solo/a."
 audience: "Estas clases están pensadas para personas reales: que quieren moverse, pasarlo bien, probar algo distinto… y salir con buena energía para empezar el finde."
 ctaLabel: "Consulta sin compromiso"
 photo:
@@ -23,28 +23,25 @@ benefits:
     body: "No te cansas, no te aburres, siempre hay algo nuevo por descubrir."
   - title: "Te mueves, te sueltas y lo compartes"
     body: "Ven con alguien o ven solo/a. Te lo vas a pasar bien igual."
-# Needs owner confirmation (shown only in the private preview):
-# Start date from Elena (2026-12-12): Fridays of the 2027-2028 school year.
 closing:
   title: "Empezamos en el curso 2027-2028"
   body: "Los planes de los viernes empezarán en el curso 2027-2028. Escríbenos y te avisamos cuando publiquemos el calendario."
 pendingFacts:
   - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
-  - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
   - "Needs owner confirmation: calendario mensual del curso 2027-2028 y precio por clase"
 ---
 
-## ¿Cómo funciona?
+## ¿Cómo funcionará?
 
 - Estamos en Granada centro, bien comunicado.
-- Cada viernes por la tarde hay una clase diferente.
-- Puedes venir solo un día o repetir todas las semanas.
-- Se reserva por clase (sin matrícula ni compromiso).
-- También puedes regalar una experiencia a alguien especial.
+- Cada viernes por la tarde habrá una clase diferente.
+- Podrás venir solo un día o repetir todas las semanas.
+- Se reservará por clase (sin matrícula ni compromiso).
+- También podrás regalar una experiencia a alguien especial.
 
-Cada mes publicamos un calendario con los viernes disponibles, donde podrás ver qué clase hay cada semana y apuntarte con antelación.
+Cada mes publicaremos un calendario con los viernes disponibles, donde podrás ver qué clase hay cada semana y apuntarte con antelación.
 
-## ¿Qué tipo de clases hay?
+## ¿Qué tipo de clases habrá?
 
 - Danza urbana: energía, ritmo y actitud.
 - Sevillanas: para soltarte y bailar como en la feria.

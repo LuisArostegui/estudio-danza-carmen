@@ -163,7 +163,10 @@ test.describe("catalogue", () => {
 
   // Ages from the dossier, confirmed by Elena on 2026-12-12.
   for (const [path, age] of [
-    ["/clases-de-ballet-granada/ballet-junior/", "A partir de los 8 años"],
+    [
+      "/clases-de-ballet-granada/ballet-junior/",
+      "desde los 8 hasta los 15 años",
+    ],
     ["/clases-de-ballet-granada/ballet-nivel-medio/", "entre 15 y 18 años"],
   ]) {
     test(`${path} states the dossier age range`, async ({ page }) => {
@@ -193,7 +196,9 @@ test.describe("catalogue", () => {
     ).join(" ");
     expect(copy).not.toContain("septiembre de 2026");
     expect(copy).toContain("2027-2028");
-    expect(copy).toContain("Se reserva por clase");
+    // Future activity: described in the future tense, not as running now.
+    expect(copy).toContain("Se reservará por clase");
+    expect(copy).not.toMatch(/Cada semana ofrecemos|Cada mes publicamos/);
     await expect(page.getByTestId("activity-cta")).toHaveAttribute(
       "href",
       /\/contacto\//,
