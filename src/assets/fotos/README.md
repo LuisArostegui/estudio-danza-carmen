@@ -5,7 +5,7 @@ Keep high-resolution originals in Synology (`Web carmen danza/`), not here.
 
 | File                           | Origin                                                            | Rights                                                                                     | Used in (content file · slot)                                                                                                                                                            |
 | ------------------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `escenario-vestidos-rojos.jpg` | Synology `Web carmen danza/imagenes/14042024-_MG_7283-scaled.jpg` | Provided by Luis on 2026-11-18 for web use; consent records to confirm (students on stage) | `home/inicio.md` · hero slide 1, Instagram tile 1; `pages/sobre-nosotros.md` · hero                                                                                                      |
+| `escenario-vestidos-rojos.jpg` | Synology `Web carmen danza/imagenes/14042024-_MG_7283-scaled.jpg` | Elena's photo, written consent held by Elena; approved for review on 2026-12-13 | `home/inicio.md` · hero slide 1, Instagram tile 1; `pages/sobre-nosotros.md` · hero                                                                                                      |
 | `escenario-tutus-rosas.jpg`    | Synology `imagenes/14042024-_MG_7508-scaled.jpg`                  | Same as above                                                                              | `home/inicio.md` · hero slide 2, card «Clases de ballet», testimonials background (decorative), Instagram tile 2; `categories/clases-de-ballet-granada.md` · hero                        |
 | `aula-barra.jpg`               | Synology `imagenes/P1010014-scaled.jpg`                           | Same as above                                                                              | `home/inicio.md` · hero slide 3, card «Ballet para adultos», RAD block, Instagram tile 3; `activities/ballet-para-adultos.md` · hero; `pages/sobre-nosotros.md` · #instalaciones photo 1 |
 | `zapatillas-barra.jpg`         | Synology `imagenes/P1010236-scaled.jpg`                           | Same as above (no faces)                                                                   | `home/inicio.md` · hero slide 4, Instagram tile 4; `pages/sobre-nosotros.md` · #instalaciones photo 2                                                                                    |
@@ -15,11 +15,9 @@ written consent from everyone in them. She will send the rest organised by
 class. Do not reuse anything from the old carmendanza.es site.
 
 Private review for Elena: permission is set per photo in
-`review-approved.json` (file names). It is empty because no permission is
-confirmed yet, so `pnpm build:review` replaces every photo with a «Foto
-pendiente» gap and ships no photo file (see `docs/private-review-preview.md`
-→ Photos). When Luis approves a photo, record it in the Rights column and add
-its file name to that list.
+`review-approved.json` (file names). The four photos above are listed there
+(Luis, 2026-12-13). Add a new photo's file name when you add it here, or
+`pnpm build:review` shows a «Foto pendiente» gap instead.
 
 All four are reused across several slots until more authorised photos arrive.
 Crops (`focusDesktop` / `focusMobile`) were reviewed at 390, 768 and 1440 px on

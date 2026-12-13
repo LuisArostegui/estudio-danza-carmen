@@ -78,15 +78,12 @@ from `dist-review/`; fails when the folder is missing): `/`,
 
 ## Photos
 
-The four photos in `src/assets/fotos/` were provided for web use, but the
-consent records for the students on stage are still to be confirmed
-(`src/assets/fotos/README.md`), and Luis has not confirmed that they may be
-shown to Elena. Permission is recorded per photo in
-`src/assets/fotos/review-approved.json` (file names). The list is empty, so
-the review build ships **no photos**: every slot shows a «Foto pendiente» gap,
-and the artifact check fails if an unlisted photo file or tag appears. Verified on 2026-11-20: `dist-review/` holds 91 files, the only raster
-file is the approved AI-generated `assets/hero-carmen.png`
-(`docs/asset-inventory.md`), and the old photo URLs return 404.
+The four photos in `src/assets/fotos/` are Elena's: she took them and holds
+written consent from everyone in them, and Luis confirmed on 2026-12-13 that
+they may be shown. All four are listed in
+`src/assets/fotos/review-approved.json`, so the review build ships them. Any
+photo added later stays a «Foto pendiente» gap until its file name is added to
+that list, and the artifact check fails if an unlisted photo appears.
 
 To show a photo once Luis confirms its permission for private review (one
 photo or several; the others stay gaps):
