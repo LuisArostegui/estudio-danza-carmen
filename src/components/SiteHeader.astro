@@ -71,7 +71,7 @@ const isWithin = (href: string) => {
                     }
                     data-category-link
                   >
-                    {item.label}
+                    <span class="site-nav__label">{item.label}</span>
                     {item.status === "pending" && (
                       <span class="visually-hidden"> (en preparación)</span>
                     )}
@@ -225,5 +225,34 @@ const isWithin = (href: string) => {
       if (!desktop.matches && (event.target as Element).closest("a"))
         setMenu(false);
     });
+
+    // Hide while scrolling down, show on the way up. Never while the menu is
+    // open, a submenu is in use or focus is inside the header.
+    let lastY = window.scrollY;
+    let ticking = false;
+    const setHidden = (hidden: boolean) =>
+      header.toggleAttribute("data-header-hidden", hidden);
+    const inUse = () =>
+      header.hasAttribute("data-menu-open") ||
+      header.matches(":focus-within") ||
+      nav.querySelector(".has-menu:hover") !== null;
+    const onScroll = () => {
+      ticking = false;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      if (y <= header.offsetHeight || delta < -4 || inUse()) setHidden(false);
+      else if (delta > 4) setHidden(true);
+      if (Math.abs(delta) > 4) lastY = y;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(onScroll);
+      },
+      { passive: true },
+    );
+    header.addEventListener("focusin", () => setHidden(false));
   }
 </script>

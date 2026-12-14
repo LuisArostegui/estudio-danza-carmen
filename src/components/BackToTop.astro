@@ -1,0 +1,94 @@
+---
+/**
+ * Back-to-top link, after Arabesque's fixed arrow. Without JS it is a plain
+ * link to the start of the content; with JS it appears after one screen of
+ * scrolling and scrolls back smoothly (instantly with reduced motion).
+ */
+---
+
+<a class="back-to-top" href="#main-content" data-back-to-top>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M6 15l6-6 6 6"></path>
+  </svg>
+  <span class="visually-hidden">Volver arriba</span>
+</a>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>("[data-back-to-top]");
+  const main = document.getElementById("main-content");
+
+  if (link && main) {
+    link.classList.add("is-enhanced");
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      link.classList.toggle("is-shown", window.scrollY > window.innerHeight);
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    update();
+
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      main.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    z-index: 900;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 1px solid var(--color-border-subtle, #e5e0e0);
+    background: var(--color-surface-default, #fff);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-soft);
+    transition:
+      opacity var(--motion-duration-base) var(--motion-ease-standard),
+      visibility 0s linear var(--motion-duration-base);
+  }
+  .back-to-top.is-enhanced {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .back-to-top.is-enhanced.is-shown {
+    opacity: 1;
+    transition-delay: 0s;
+    visibility: visible;
+  }
+  .back-to-top svg {
+    inline-size: 20px;
+    block-size: 20px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--motion-duration-fast) var(--motion-ease-image);
+  }
+  @media (hover: hover) {
+    .back-to-top:hover svg {
+      transform: translateY(-4px);
+    }
+  }
+  .back-to-top:focus-visible svg {
+    transform: translateY(-4px);
+  }
+</style>

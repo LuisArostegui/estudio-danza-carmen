@@ -24,9 +24,9 @@ const { classes } = Astro.props;
   <ul class="home-classes__grid">
     {
       classes.cards.map((card: any, i: number) => (
-        <li data-reveal data-reveal-delay={String((i % 3) * 100)}>
+        <li data-reveal data-reveal-delay={String((i % 4) * 80)}>
           <a class="class-card" href={card.href}>
-            <span class="class-card__photo photo-frame">
+            <span class="class-card__photo photo-frame color-wipe">
               <Photo
                 decorative
                 photo={card.photo}
@@ -151,25 +151,14 @@ const { classes } = Astro.props;
     outline: 3px solid var(--color-pink);
     outline-offset: -3px;
   }
-  /* Black and white by default, colour returns on hover / focus. */
+  /* Black and white by default (grey .color-wipe layer); on hover colour
+     rises through the photo while it pans, like Arabesque's moving image. */
   .class-card__photo :global(img) {
-    filter: grayscale(1) contrast(1.05);
-    transition:
-      filter 200ms ease-out,
-      transform 400ms ease-out;
-  }
-  .class-card:hover .class-card__photo :global(img),
-  .class-card:focus-visible .class-card__photo :global(img) {
-    filter: none;
+    transition: transform var(--motion-duration-base) var(--motion-ease-image);
   }
   .class-card:hover .class-card__photo :global(img) {
-    transform: scale(1.04);
-  }
-  /* Touch has no hover: show the photos in colour. */
-  @media (hover: none) {
-    .class-card__photo :global(img) {
-      filter: none;
-    }
+    transform: scale(var(--motion-image-pan-zoom))
+      translate3d(var(--motion-image-pan), 0, 0);
   }
   @media (prefers-reduced-motion: reduce) {
     .class-card__photo :global(img) {
