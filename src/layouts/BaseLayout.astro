@@ -1,4 +1,5 @@
 ---
+import BackToTop from "../components/BackToTop.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { getSiteSettings } from "../lib/sanity/content";
@@ -81,8 +82,9 @@ const reviewNoindex = import.meta.env.PUBLIC_REVIEW_NOINDEX === "true";
   </head>
   <body data-page-status={pageStatus}>
     <SiteHeader currentPath={currentPath} siteSettings={siteSettings} />
-    <main id="main-content" class="site-main">
+    <main id="main-content" class="site-main" tabindex="-1">
       <slot />
+      <BackToTop />
     </main>
     <SiteFooter currentPath={currentPath} siteSettings={siteSettings} />
     <script is:inline>

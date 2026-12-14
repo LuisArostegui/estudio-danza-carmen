@@ -499,28 +499,59 @@ const chevron = (flip: boolean) =>
     }
   }
 
-  /* One load moment: copy fades and rises once. */
+  /* One load moment, timed like Arabesque's hero: the copy rises 40px over
+     800ms, staggered 130 / 220 / 300 / 410 / 500ms, while the first photo
+     settles from a slight zoom. Both run once. */
   @media (prefers-reduced-motion: no-preference) {
     .home-hero__copy > * {
-      animation: hero-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation: hero-rise 800ms var(--motion-ease-image) 130ms both;
     }
     .home-hero__copy > :nth-child(2) {
-      animation-delay: 70ms;
+      animation-delay: 220ms;
     }
     .home-hero__copy > :nth-child(3) {
-      animation-delay: 140ms;
+      animation-delay: 300ms;
     }
     .home-hero__copy > :nth-child(4) {
-      animation-delay: 210ms;
+      animation-delay: 410ms;
     }
     .home-hero__copy > :nth-child(5) {
-      animation-delay: 280ms;
+      animation-delay: 500ms;
+    }
+    .home-hero__slide:first-child :global(img) {
+      animation: hero-settle 1600ms var(--motion-ease-image) both;
     }
   }
   @keyframes hero-rise {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(40px);
+    }
+  }
+  /* Parallax: as the hero scrolls away the photo drifts down at a fraction of
+     the page speed, so the copy slides over it. Scroll-driven, no JS. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Named on the hero: the hero clips its overflow, so the media's own
+         view() would track the hero box instead of the page scroll. */
+      .home-hero {
+        view-timeline: --hero-scroll block;
+      }
+      .home-hero__media {
+        animation: hero-parallax var(--motion-ease-standard) both;
+        animation-range: exit 0% exit 100%;
+        animation-timeline: --hero-scroll;
+      }
+    }
+  }
+  @keyframes hero-parallax {
+    to {
+      transform: translateY(25%);
+    }
+  }
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.06);
     }
   }
   @media (prefers-reduced-motion: reduce) {

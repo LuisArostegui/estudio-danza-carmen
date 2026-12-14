@@ -119,7 +119,12 @@
   --motion-duration-slow: 500ms;
   --motion-ease-standard: ease-out;
   --motion-ease-image: cubic-bezier(0.27, 0.76, 0.72, 0.9);
+  --motion-duration-header: 600ms;
+  --motion-duration-wipe: 500ms;
+  --motion-ease-header: cubic-bezier(0.77, 0, 0.175, 1);
   --motion-image-zoom: 1.03;
+  --motion-image-pan-zoom: 1.08;
+  --motion-image-pan: 3%;
   --color-script-accent: #e6dcd9;
   --color-script-accent-dark: rgb(255 255 255 / 22%);
 }
@@ -205,7 +210,7 @@ p {
 }
 
 a {
-  color: var(--color-brand-accent);
+  color: inherit;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
   transition:
@@ -215,7 +220,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-brand-primary);
+  color: var(--color-pink-ink);
 }
 
 address {
@@ -256,9 +261,17 @@ video {
   outline-offset: 3px;
 }
 
+/* Arabesque's selection pink, with ink text so selected copy stays readable. */
 ::selection {
-  background: var(--color-brand-secondary);
-  color: var(--color-text-primary);
+  background: var(--color-pink);
+  color: var(--color-ink);
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--color-ink);
+  accent-color: var(--color-ink);
 }
 
 /* ==========================================================================
@@ -509,16 +522,49 @@ body.menu-open {
 }
 
 .text-link {
+  position: relative;
   display: inline-block;
   padding-block: 0.6rem;
   color: var(--color-ink);
   font-size: 0.72rem;
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.16em;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.45em;
+  text-decoration: none;
   text-transform: uppercase;
+}
+
+/* Arabesque's drawn underline: on hover the line retracts to the left while a
+   second one redraws from the right, so the link is never without a line for long. */
+.text-link::before,
+.text-link::after {
+  position: absolute;
+  inset-block-end: calc(0.6rem - 0.45em);
+  inset-inline: 0 0.16em;
+  height: 1px;
+  background: currentcolor;
+  content: "";
+}
+
+.text-link::after {
+  transform-origin: left;
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.text-link::before {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard)
+    var(--motion-duration-base);
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: scaleX(0);
+}
+
+.text-link:hover::before,
+.text-link:focus-visible::before {
+  transform: scaleX(1);
 }
 
 .text-link:hover {
@@ -541,11 +587,25 @@ body.menu-open {
 
 .site-header {
   position: sticky;
+  view-transition-name: site-header;
   z-index: 1000;
   inset-block-start: 0;
   height: 56px;
   border-block-end: 1px solid #eee;
   background: #fff;
+  transition: transform var(--motion-duration-header) var(--motion-ease-header);
+}
+
+/* Slides away while reading down, back on the way up (set by SiteHeader). */
+.site-header[data-header-hidden] {
+  transform: translateY(-100%);
+}
+
+/* Keyboard focus inside the header shows it at once: the focused link must
+   never sit off screen during the 600ms slide. */
+.site-header:focus-within {
+  transform: none;
+  transition-duration: 0s;
 }
 
 .site-header__inner {
@@ -768,6 +828,29 @@ body.menu-open {
     display: block;
     width: 8px;
     height: 5px;
+  }
+
+  /* Hairline that grows from the centre on hover; the current section keeps it. */
+  .site-nav__label {
+    position: relative;
+  }
+
+  .site-nav__label::after {
+    position: absolute;
+    inset-block-end: -0.45em;
+    inset-inline: 0 0.1em;
+    height: 1px;
+    background: currentcolor;
+    content: "";
+    transform: scaleX(0);
+    transition: transform var(--motion-duration-base)
+      var(--motion-ease-standard);
+  }
+
+  .site-nav__link:hover .site-nav__label::after,
+  .site-nav__link:focus-visible .site-nav__label::after,
+  .site-nav__link.is-current .site-nav__label::after {
+    transform: scaleX(1);
   }
 
   .has-menu:hover .site-nav__chevron,
@@ -1017,6 +1100,57 @@ html[data-cms-debug="keys"] [data-cms-field] {
   display: block;
   inline-size: 100%;
   block-size: 100%;
+}
+
+/* Cross-page fade: same-site navigations cross-fade the page while the header
+   stays put (view-transition-name on .site-header). Progressive: browsers
+   without view transitions navigate as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-duration-base);
+  animation-timing-function: var(--motion-ease-standard);
+}
+
+/* Programmatic focus target (back-to-top); no ring around the whole page. */
+#main-content:focus {
+  outline: none;
+}
+
+/* Colour wipe: a grey layer over the photo lifts away on hover, so colour rises
+   through the image. Touch devices (no hover) always see colour. */
+@media (hover: hover) {
+  @supports (backdrop-filter: grayscale(1)) or
+    (-webkit-backdrop-filter: grayscale(1)) {
+    .color-wipe {
+      position: relative;
+      z-index: 0;
+    }
+
+    .color-wipe::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      -webkit-backdrop-filter: grayscale(1);
+      backdrop-filter: grayscale(1);
+      clip-path: inset(0);
+      content: "";
+      pointer-events: none;
+      transition: clip-path var(--motion-duration-wipe) var(--motion-ease-image);
+    }
+
+    /* Only the wipe itself or the link that wraps it triggers it: a bare
+       :hover parent would match a whole list and colour every photo. */
+    .color-wipe:hover::after,
+    a:is(:hover, :focus-visible) > .color-wipe::after {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
 }
 
 /* Scroll reveal: [data-reveal] fades in and rises once. Hidden state only with html.js-reveal. */

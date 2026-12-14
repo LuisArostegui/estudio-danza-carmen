@@ -47,7 +47,9 @@ const { rad } = Astro.props;
     color: var(--color-ink);
     font-size: var(--font-size-lead);
   }
-  /* Portrait photo with a thin pink frame offset to the top-right. */
+  /* Portrait photo on a solid pink block offset to the top-right (Arabesque's
+     box behind the image). The block slides out from behind the photo as the
+     section scrolls in; without scroll timelines it simply sits offset. */
   .home-rad__frame {
     position: relative;
     inline-size: min(100%, 26rem);
@@ -58,7 +60,21 @@ const { rad } = Astro.props;
     content: "";
     position: absolute;
     inset: -22px 0 22px 22px;
-    border: 2px solid var(--color-pink);
+    background: var(--color-pink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .home-rad__frame::before {
+        animation: rad-block-slide var(--motion-ease-image) both;
+        animation-range: entry 10% cover 45%;
+        animation-timeline: view();
+      }
+    }
+  }
+  @keyframes rad-block-slide {
+    from {
+      transform: translate(-22px, 22px);
+    }
   }
   .home-rad__photo {
     position: relative;

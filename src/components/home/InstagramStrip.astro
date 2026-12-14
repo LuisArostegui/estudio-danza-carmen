@@ -12,7 +12,7 @@ const { instagram } = Astro.props;
   <ul class="instagram-strip__grid" data-reveal>
     {
       instagram.photos.map((photo: any) => (
-        <li class="instagram-strip__tile photo-frame">
+        <li class="instagram-strip__tile photo-frame color-wipe">
           <Photo
             photo={photo}
             tone="light"
@@ -56,12 +56,6 @@ const { instagram } = Astro.props;
   .instagram-strip__tile {
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    filter: grayscale(1);
-    transition: filter 300ms var(--motion-ease-standard);
-  }
-
-  .instagram-strip__tile:hover {
-    filter: none;
   }
 
   .instagram-strip__tile :global(picture),
@@ -104,12 +98,6 @@ const { instagram } = Astro.props;
   @media (min-width: 64rem) {
     .instagram-strip__grid {
       grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .instagram-strip__tile {
-      transition: none;
     }
   }
 </style>

@@ -22,20 +22,17 @@ const productions = (await getCollection("performances")).sort(
       <p class="home-shows__body">{shows.body}</p>
     </div>
   </div>
-  <div
-    class="gallery"
-    data-testid="show-gallery"
-    data-reveal
-    data-reveal-delay="100"
-  >
+  <div class="gallery" data-testid="show-gallery">
     {
-      productions.map((item) => (
+      productions.map((item, i) => (
         <a
           class:list={[
             "gallery__tile photo-frame",
             { "is-gap": !item.data.photo?.src },
           ]}
           href={`/espectaculos/#${item.id}`}
+          data-reveal
+          data-reveal-delay={String((i % 4) * 80)}
         >
           <Photo
             photo={item.data.photo}
@@ -43,7 +40,9 @@ const productions = (await getCollection("performances")).sort(
             decorative
             sizes="(min-width: 64rem) 25vw, 50vw"
           />
-          <span class="gallery__caption">{item.data.title}</span>
+          <span class="gallery__caption">
+            <span class="gallery__caption-text">{item.data.title}</span>
+          </span>
         </a>
       ))
     }
@@ -103,12 +102,12 @@ const productions = (await getCollection("performances")).sort(
     background: var(--color-story-bg);
   }
   .gallery__tile :global(.photo) {
-    transition: transform 600ms ease-out;
+    transition: transform var(--motion-duration-base) var(--motion-ease-image);
   }
   .gallery__tile:hover :global(.photo),
   .gallery__tile:focus-visible :global(.photo),
   .gallery__tile:focus-within :global(.photo) {
-    transform: scale(1.04);
+    transform: scale(var(--motion-image-zoom));
   }
   .gallery__caption {
     position: absolute;
@@ -125,12 +124,46 @@ const productions = (await getCollection("performances")).sort(
     text-align: center;
     text-transform: uppercase;
     opacity: 0;
-    transition: opacity 200ms ease-in-out;
+    transition: opacity var(--motion-duration-fast) var(--motion-ease-standard);
   }
   .gallery__tile:hover .gallery__caption,
   .gallery__tile:focus-visible .gallery__caption,
   .gallery__tile:focus-within .gallery__caption {
     opacity: 1;
+  }
+  /* Arabesque's "slide from image bottom": the dark panel rises from the
+     bottom edge, then the production name rises and fades in after it. */
+  @media (hover: hover) {
+    .gallery__tile:not(.is-gap) .gallery__caption {
+      isolation: isolate;
+      background: none;
+    }
+    .gallery__tile:not(.is-gap) .gallery__caption::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: var(--color-overlay);
+      content: "";
+      transform: translateY(100%);
+      transition: transform var(--motion-duration-base) var(--motion-ease-image);
+    }
+    .gallery__tile:not(.is-gap) .gallery__caption-text {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity var(--motion-duration-fast) var(--motion-ease-standard),
+        transform var(--motion-duration-base) var(--motion-ease-image);
+    }
+    .gallery__tile:is(:hover, :focus-visible, :focus-within)
+      .gallery__caption::before {
+      transform: none;
+    }
+    .gallery__tile:is(:hover, :focus-visible, :focus-within)
+      .gallery__caption-text {
+      opacity: 1;
+      transform: none;
+      transition-delay: var(--motion-duration-fast);
+    }
   }
   @media (hover: none) {
     .gallery__caption {
