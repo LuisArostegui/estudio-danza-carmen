@@ -156,7 +156,8 @@ const { classes } = Astro.props;
   .class-card__photo :global(img) {
     transition: transform var(--motion-duration-base) var(--motion-ease-image);
   }
-  .class-card:hover .class-card__photo :global(img) {
+  .class-card:hover .class-card__photo :global(img),
+  .class-card:focus-visible .class-card__photo :global(img) {
     transform: scale(var(--motion-image-pan-zoom))
       translate3d(var(--motion-image-pan), 0, 0);
   }
@@ -164,7 +165,8 @@ const { classes } = Astro.props;
     .class-card__photo :global(img) {
       transition: none;
     }
-    .class-card:hover .class-card__photo :global(img) {
+    .class-card:hover .class-card__photo :global(img),
+    .class-card:focus-visible .class-card__photo :global(img) {
       transform: none;
     }
   }

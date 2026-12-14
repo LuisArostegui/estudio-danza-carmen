@@ -84,10 +84,17 @@ test.describe("header on scroll", () => {
       "data-header-hidden",
       "",
     );
+    // Wait until the slide-away has finished, then Tab into the header.
+    await expect.poll(() => headerBottom(page)).toBeLessThanOrEqual(0);
     await page.locator(".site-header__brand").focus();
     await expect(page.locator(header)).not.toHaveAttribute(
       "data-header-hidden",
     );
+    // The focused link must be on screen at once, not after the 600ms slide.
+    const brand = await page
+      .locator(".site-header__brand")
+      .evaluate((el) => el.getBoundingClientRect().top);
+    expect(brand).toBeGreaterThanOrEqual(0);
   });
 
   test("stays at the top of the page", async ({ page }) => {

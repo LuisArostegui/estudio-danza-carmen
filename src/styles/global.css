@@ -601,6 +601,13 @@ body.menu-open {
   transform: translateY(-100%);
 }
 
+/* Keyboard focus inside the header shows it at once: the focused link must
+   never sit off screen during the 600ms slide. */
+.site-header:focus-within {
+  transform: none;
+  transition-duration: 0s;
+}
+
 .site-header__inner {
   position: relative;
   display: flex;
@@ -1137,9 +1144,10 @@ html[data-cms-debug="keys"] [data-cms-field] {
       transition: clip-path var(--motion-duration-wipe) var(--motion-ease-image);
     }
 
+    /* Only the wipe itself or the link that wraps it triggers it: a bare
+       :hover parent would match a whole list and colour every photo. */
     .color-wipe:hover::after,
-    :hover > .color-wipe::after,
-    :focus-visible > .color-wipe::after {
+    a:is(:hover, :focus-visible) > .color-wipe::after {
       clip-path: inset(0 0 100% 0);
     }
   }

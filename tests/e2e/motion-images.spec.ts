@@ -42,6 +42,46 @@ test.describe("colour wipe", () => {
     });
   }
 
+  test("hovering one Instagram photo leaves the others grey", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    const tiles = page.locator("main .instagram-strip__tile");
+    await tiles.first().scrollIntoViewIfNeeded();
+    test.skip(
+      !(await hoverCapable(tiles.first())),
+      "hover-capable devices only",
+    );
+    await tiles.first().hover();
+    await expect
+      .poll(() => pseudo(tiles.first(), "::after", "clip-path"))
+      .toBe("inset(0px 0px 100%)");
+    const count = await tiles.count();
+    for (let index = 1; index < count; index++) {
+      expect(await pseudo(tiles.nth(index), "::after", "clip-path")).toBe(
+        "inset(0px)",
+      );
+    }
+  });
+
+  test("keyboard focus on a class card pans and zooms its photo too", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    const card = page.locator("main .class-card").first();
+    await card.scrollIntoViewIfNeeded();
+    await page.keyboard.press("Shift+Tab");
+    await card.focus();
+    const image = card.locator(".class-card__photo img");
+    await expect
+      .poll(() =>
+        image.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).e),
+      )
+      .toBeGreaterThan(0);
+  });
+
   test("class card photos pan sideways as well as zoom on hover", async ({
     page,
   }) => {
