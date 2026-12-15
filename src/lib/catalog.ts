@@ -122,6 +122,18 @@ export const directPages = [
 ] as const;
 
 /**
+ * "Otras páginas" from Elena's brief (01): the bar above the header on
+ * desktop, the end of the menu on mobile.
+ */
+export const otherPages = [
+  { label: "Sobre nosotros", href: "/sobre-nosotros/" },
+  { label: "Regala danza", href: "/regala-danza/" },
+  { label: "Blog", href: "/blog/" },
+  { label: "Horarios", href: "/horarios/" },
+  { label: "Contacto", href: "/contacto/" },
+] as const;
+
+/**
  * Built pages with real content that are still waiting for owner review.
  * They stay noindex but are no longer announced as "en preparación".
  */
@@ -153,6 +165,12 @@ export type PendingPage = {
  * verified-page tests.
  */
 export const pendingPages: PendingPage[] = [
+  {
+    // Remove this entry when src/pages/blog/ is built.
+    path: "/blog/",
+    title: "Blog",
+    needs: ["Primeros artículos y responsable editorial"],
+  },
   {
     path: "/legal/privacy-policy/",
     title: "Política de privacidad",

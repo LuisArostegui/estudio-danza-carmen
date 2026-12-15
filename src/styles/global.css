@@ -583,6 +583,43 @@ body.menu-open {
   line-height: 1.5;
 }
 
+/* ---------- Other pages: bar above the header (desktop only) ---------- */
+
+.site-others {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .site-others {
+    display: block;
+    background: var(--color-pink);
+  }
+
+  .site-others__list {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0 clamp(1rem, 2.5vw, 2.5rem);
+    gap: clamp(1.25rem, 2vw, 2rem);
+    list-style: none;
+  }
+
+  .site-others__link {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+
+  .site-others__link:hover,
+  .site-others__link[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
@@ -683,6 +720,7 @@ body.menu-open {
 }
 
 .site-nav__list,
+.site-nav__others,
 .site-nav__panel {
   margin: 0;
   padding: 0;
@@ -767,6 +805,28 @@ body.menu-open {
   text-decoration: none;
 }
 
+/* "Otras páginas" at the end of the mobile menu. */
+.site-nav__others {
+  padding-block: 0.5rem;
+  background: var(--color-pink);
+}
+
+.site-nav__other {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem var(--layout-page-gutter);
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.site-nav__other:hover,
+.site-nav__other[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
 .site-nav__child:hover,
 .site-nav__link:hover {
   color: var(--color-pink-ink);
@@ -786,6 +846,7 @@ body.menu-open {
   }
 
   .site-header__menu-button,
+  .site-nav__others,
   .site-nav__toggle {
     display: none;
   }

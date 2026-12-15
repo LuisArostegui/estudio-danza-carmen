@@ -1,5 +1,10 @@
 ---
-import { getSchool, getSiteNavigation } from "../lib/catalog";
+import {
+  directPageStatus,
+  getSchool,
+  getSiteNavigation,
+  otherPages,
+} from "../lib/catalog";
 import type { SiteSettings } from "../lib/sanity/types";
 
 type Props = {
@@ -18,7 +23,38 @@ const isWithin = (href: string) => {
   const target = normalize(href);
   return target !== "/" && (here === target || here.startsWith(`${target}/`));
 };
+const others = otherPages.map(({ label, href }) => ({
+  label,
+  href,
+  pending: directPageStatus(href) === "pending",
+  current: isExact(href)
+    ? ("page" as const)
+    : isWithin(href)
+      ? ("true" as const)
+      : undefined,
+}));
 ---
+
+<nav class="site-others" aria-label="Otras páginas" data-topbar>
+  <ul class="site-others__list">
+    {
+      others.map((item) => (
+        <li>
+          <a
+            class="site-others__link"
+            href={item.href}
+            aria-current={item.current}
+          >
+            {item.label}
+            {item.pending && (
+              <span class="visually-hidden"> (en preparación)</span>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
 
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
@@ -151,6 +187,29 @@ const isWithin = (href: string) => {
               </li>
             );
           })
+        }
+      </ul>
+
+      <ul
+        class="site-nav__others"
+        aria-label="Otras páginas"
+        data-mobile-other-pages
+      >
+        {
+          others.map((item) => (
+            <li>
+              <a
+                class="site-nav__other"
+                href={item.href}
+                aria-current={item.current}
+              >
+                {item.label}
+                {item.pending && (
+                  <span class="visually-hidden"> (en preparación)</span>
+                )}
+              </a>
+            </li>
+          ))
         }
       </ul>
     </nav>
