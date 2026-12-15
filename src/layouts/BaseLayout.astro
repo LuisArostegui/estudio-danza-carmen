@@ -1,8 +1,15 @@
 ---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import defaultShareImage from "../assets/fotos/escenario-tutus-rosas.jpg";
+import approvedForReview from "../assets/fotos/review-approved.json";
 import BackToTop from "../components/BackToTop.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { getSchool } from "../lib/catalog";
+import { isApprovedForReview } from "../lib/review-photos.js";
 import { getSiteSettings } from "../lib/sanity/content";
+import { blogPosting, jsonLd, localBusiness } from "../lib/seo";
 import "@fontsource-variable/montserrat";
 import "@fontsource/pinyon-script";
 import "@fontsource/cormorant-garamond/400.css";
@@ -20,6 +27,17 @@ type Props = {
   pageStatus?: "complete" | "pending" | "review";
   /** Force noindex on a complete page (e.g. the 404 view). */
   noindex?: boolean;
+  /** Photo shown when the page is shared. Without `src`, a general one. */
+  image?: { src?: ImageMetadata; alt?: string };
+  /** Publishes the school's LocalBusiness data (Inicio and Contacto). */
+  business?: boolean;
+  /** Marks the page as a blog article. */
+  article?: {
+    headline: string;
+    publishedAt: string;
+    updatedAt?: string;
+    author?: string;
+  };
 };
 
 const siteSettings = await getSiteSettings();
@@ -28,11 +46,56 @@ const {
   description,
   pageStatus = "complete",
   noindex = false,
+  image,
+  business = false,
+  article,
 } = Astro.props;
 const currentPath = Astro.url.pathname;
 const pageTitle = title ?? siteSettings.siteName;
 // Private review build (pnpm build:review): every page is noindex.
 const reviewNoindex = import.meta.env.PUBLIC_REVIEW_NOINDEX === "true";
+const isNoindex = pageStatus !== "complete" || noindex || reviewNoindex;
+
+const siteUrl = Astro.site!.href;
+const pageUrl = new URL(currentPath, siteUrl).href;
+// The private review build only shares photos approved for it.
+const ownImage =
+  image?.src &&
+  (import.meta.env.PUBLIC_REVIEW_HIDE_PHOTOS !== "true" ||
+    isApprovedForReview(image.src.src, approvedForReview))
+    ? image.src
+    : undefined;
+// 1200×630 JPEG: WhatsApp drops previews with heavier or unsupported images.
+const shareImage = await getImage({
+  src: ownImage ?? defaultShareImage,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+  quality: 75,
+});
+const shareImageUrl = new URL(shareImage.src, siteUrl).href;
+const shareImageAlt =
+  (ownImage && image?.alt) ||
+  "Alumnas con tutús rosas en un espectáculo de la escuela";
+
+const school = await getSchool();
+const structuredData = [
+  ...(business ? [localBusiness(school, siteUrl, shareImageUrl)] : []),
+  ...(article
+    ? [
+        blogPosting({
+          ...article,
+          title: article.headline,
+          description: description ?? "",
+          url: pageUrl,
+          image: shareImageUrl,
+          schoolName: school.name,
+          siteUrl,
+        }),
+      ]
+    : []),
+];
 ---
 
 <html lang="es">
@@ -41,10 +104,40 @@ const reviewNoindex = import.meta.env.PUBLIC_REVIEW_NOINDEX === "true";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
+    {isNoindex && <meta name="robots" content="noindex" />}
+    {!isNoindex && <link rel="canonical" href={pageUrl} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content={school.name} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={pageTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     {
-      (pageStatus !== "complete" || noindex || reviewNoindex) && (
-        <meta name="robots" content="noindex" />
+      article && (
+        <>
+          <meta
+            property="article:published_time"
+            content={article.publishedAt}
+          />
+          <meta
+            property="article:modified_time"
+            content={article.updatedAt ?? article.publishedAt}
+          />
+        </>
       )
+    }
+    {
+      structuredData.map((data) => (
+        <script is:inline type="application/ld+json" set:html={jsonLd(data)} />
+      ))
     }
     <script is:inline>
       /* Review variants: ?titulo=serif switches H1 / section titles to Cormorant;

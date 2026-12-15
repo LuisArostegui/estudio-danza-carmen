@@ -5,6 +5,7 @@ import {
   getSiteNavigation,
   otherPages,
 } from "../lib/catalog";
+import { hasBlog } from "../lib/blog";
 import type { SiteSettings } from "../lib/sanity/types";
 
 type Props = {
@@ -23,16 +24,19 @@ const isWithin = (href: string) => {
   const target = normalize(href);
   return target !== "/" && (here === target || here.startsWith(`${target}/`));
 };
-const others = otherPages.map(({ label, href }) => ({
-  label,
-  href,
-  pending: directPageStatus(href) === "pending",
-  current: isExact(href)
-    ? ("page" as const)
-    : isWithin(href)
-      ? ("true" as const)
-      : undefined,
-}));
+const showBlog = await hasBlog();
+const others = otherPages
+  .filter(({ href }) => href !== "/blog/" || showBlog)
+  .map(({ label, href }) => ({
+    label,
+    href,
+    pending: directPageStatus(href) === "pending",
+    current: isExact(href)
+      ? ("page" as const)
+      : isWithin(href)
+        ? ("true" as const)
+        : undefined,
+  }));
 ---
 
 <nav class="site-others" aria-label="Otras páginas" data-topbar>

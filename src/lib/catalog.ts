@@ -123,7 +123,8 @@ export const directPages = [
 
 /**
  * "Otras páginas" from Elena's brief (01): the bar above the header on
- * desktop, the end of the menu on mobile.
+ * desktop, the end of the menu on mobile. The header leaves Blog out while no
+ * article is visible, because /blog/ is not built then (src/lib/blog.ts).
  */
 export const otherPages = [
   { label: "Sobre nosotros", href: "/sobre-nosotros/" },
@@ -165,12 +166,6 @@ export type PendingPage = {
  * verified-page tests.
  */
 export const pendingPages: PendingPage[] = [
-  {
-    // Remove this entry when src/pages/blog/ is built.
-    path: "/blog/",
-    title: "Blog",
-    needs: ["Primeros artículos y responsable editorial"],
-  },
   {
     path: "/legal/privacy-policy/",
     title: "Política de privacidad",

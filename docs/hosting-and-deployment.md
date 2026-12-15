@@ -112,16 +112,11 @@ Before cutover:
 4. Implement permanent 301 redirects for mapped URLs using the future deployment's appropriate mechanism: Workers Static Assets `_redirects` for a small static set, Cloudflare Redirect Rules/Bulk Redirects for a larger zone-level inventory, or Worker code only if those mechanisms do not cover the needed matching.
 5. Verify that indexed, backlinked, and user-facing legacy URLs do not silently become 404s.
 
-Examples of the required mapping shape:
-
-| Legacy URL pattern                            | Future canonical route                                                   | Redirect                      |
-| --------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------- |
-| `/contacto/`                                  | `/contact/`                                                              | 301                           |
-| `/clases-de-danza/`                           | `/classes/` or the correct class detail route                            | 301                           |
-| `/ballet-adultos/`                            | `/classes/adult-ballet/`                                                 | 301                           |
-| Old WordPress dated posts such as `/2024/...` | Relevant performance/course/news destination, or intentional gone status | 301 or explicit gone decision |
-
-The final mapping depends on CD-12 content modelling and later route implementation. CD-35 should not cut over production until this mapping exists and redirects are deployed.
+The mapping lives in `public/_redirects` (Workers Static Assets) and is checked by
+`tests/unit/redirects.test.mjs`. It covers every URL found on 2026-12-15 in the
+current site's sitemap and menu. `/transparencia-de-ia` has no equivalent and is
+left to return 404. Before cutover, compare it with Search Console if the owner
+gives access, and confirm every target page is approved and indexable.
 
 ## DNS And Custom Domain
 

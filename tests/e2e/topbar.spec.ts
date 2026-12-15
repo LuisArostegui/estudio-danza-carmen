@@ -1,19 +1,23 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { isMobileMenu } from "./helpers";
+import { BLOG_ARTICLES, isMobileMenu } from "./helpers";
 
 /**
  * Elena's dossier (01 · «Otras páginas») lists five pages apart from the main
  * menu. Desktop shows them in a bar above the header; mobile keeps a single
  * header and lists them at the end of the menu.
  */
-const OTHER_PAGES = [
+const ALL_PAGES = [
   ["Sobre nosotros", "/sobre-nosotros/"],
   ["Regala danza", "/regala-danza/"],
   ["Blog", "/blog/"],
   ["Horarios", "/horarios/"],
   ["Contacto", "/contacto/"],
 ] as const;
+// Blog is linked only while an article is visible.
+const OTHER_PAGES = ALL_PAGES.filter(
+  ([, path]) => path !== "/blog/" || BLOG_ARTICLES.length > 0,
+);
 
 const entries = (links: Element[]) =>
   links.map((link) => [

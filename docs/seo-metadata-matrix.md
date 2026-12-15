@@ -4,6 +4,14 @@ This document resolves CD-40 by defining the implementation-ready SEO metadata a
 
 This document does not implement metadata in Astro, write final legal text, add keyword research for post-MVP blog content, or create structured data output.
 
+## Implementation Status (2026-12-15)
+
+Built on branch `feat/seo-blog`; design in
+[2026-12-15-seo-blog-design.md](superpowers/specs/2026-12-15-seo-blog-design.md).
+Where it differs from the rules below, the design wins: `FAQPage` is not used
+(Google removed the result in May 2026), and `BlogPosting` covers blog articles.
+The public routes are the Spanish ones in `src/lib/catalog.ts`.
+
 ## Global Rules
 
 - Generate canonical URLs from the approved route in [sitemap-and-navigation.md](sitemap-and-navigation.md) unless `canonicalOverride` is explicitly set.

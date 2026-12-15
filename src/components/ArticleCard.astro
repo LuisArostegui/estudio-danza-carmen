@@ -1,0 +1,95 @@
+---
+import Photo from "./Photo.astro";
+import { articleHref, type Article } from "../lib/blog";
+import { formatDate } from "../lib/blog-rules";
+
+type Props = { article: Article; as?: "h2" | "h3" };
+
+const { article, as: Heading = "h2" } = Astro.props;
+const { data } = article;
+---
+
+<a class="article-card" href={articleHref(article)} data-testid="article-card">
+  <div class="article-card__media">
+    <Photo
+      decorative
+      photo={data.photo}
+      sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+    />
+  </div>
+  <div class="article-card__body">
+    <p class="article-card__meta">
+      {data.category} · <time datetime={data.publishedAt}
+        >{formatDate(data.publishedAt)}</time
+      >
+    </p>
+    <Heading class="article-card__title">{data.title}</Heading>
+    <p class="article-card__summary">{data.description}</p>
+    <span class="article-card__cta">Leer artículo →</span>
+  </div>
+</a>
+
+<style>
+  .article-card {
+    display: grid;
+    align-content: start;
+    height: 100%;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .article-card:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  .article-card__media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--color-surface-pale);
+  }
+
+  .article-card__body {
+    display: grid;
+    gap: 0.6rem;
+    padding-block-start: 1.1rem;
+  }
+
+  .article-card__meta,
+  .article-card__summary {
+    margin: 0;
+    color: var(--color-body);
+    font-size: var(--font-size-small);
+    line-height: 1.55;
+  }
+
+  .article-card__title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+  }
+
+  .article-card__cta {
+    justify-self: start;
+    color: var(--color-pink-ink);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.16em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-transform: uppercase;
+    text-underline-offset: 0.4em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .article-card__media :global(.photo) {
+      transition: transform var(--motion-duration-base) var(--motion-ease-image);
+    }
+
+    .article-card:hover .article-card__media :global(.photo),
+    .article-card:focus-visible .article-card__media :global(.photo) {
+      transform: scale(var(--motion-image-zoom));
+    }
+  }
+</style>

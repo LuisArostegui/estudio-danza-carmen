@@ -49,6 +49,23 @@ try {
       problems.push(`${route}: preview facts block in public build`);
   }
 
+  // Articles in review stay out: page, footer link and sitemap.
+  for (const name of await readdir("src/content/blog")) {
+    if (!name.endsWith(".md") || name.startsWith("_")) continue;
+    const source = await readFile(path.join("src/content/blog", name), "utf8");
+    const isPublic = /^status:\s*complete/m.test(source);
+    const route = `blog/${name.replace(/\.md$/, "")}/index.html`;
+    const isBuilt = files.includes(path.join(outDir, route));
+    if (isBuilt !== isPublic)
+      problems.push(
+        `${route}: ${isBuilt ? "unapproved article in" : "approved article missing from"} public build`,
+      );
+  }
+  const hasBlog = files.includes(path.join(outDir, "blog/index.html"));
+  const home = await readFile(path.join(outDir, "index.html"), "utf8");
+  if (home.includes('href="/blog/"') !== hasBlog)
+    problems.push("navigation: Blog link and /blog/ page do not match");
+
   const horarios = await readFile(
     path.join(outDir, "horarios/index.html"),
     "utf8",

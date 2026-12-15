@@ -1,4 +1,6 @@
 ---
+import { breadcrumbList, jsonLd } from "../lib/seo";
+
 /**
  * Breadcrumb trail. The last item is the current page: it is never a link and
  * carries aria-current="page".
@@ -8,7 +10,10 @@ type Crumb = { label: string; href?: string };
 type Props = { items: Crumb[] };
 
 const { items } = Astro.props;
+const data = jsonLd(breadcrumbList(items, Astro.site!.href));
 ---
+
+<script is:inline type="application/ld+json" set:html={data} />
 
 <nav class="breadcrumbs" aria-label="Migas de pan">
   <ol>
