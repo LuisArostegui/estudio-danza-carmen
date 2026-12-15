@@ -37,9 +37,12 @@ const isPublic = articles.some(({ data }) => data.status === "complete");
     />
     <ul class="blog__grid">
       {
-        articles.map((article) => (
-          <li>
-            <ArticleCard article={article} />
+        articles.map((article, index) => (
+          <li
+            data-reveal={index > 0 ? "scroll" : undefined}
+            data-reveal-delay={(index % 3) * 80}
+          >
+            <ArticleCard article={article} featured={index === 0} />
           </li>
         ))
       }
@@ -60,6 +63,11 @@ const isPublic = articles.some(({ data }) => data.status === "complete");
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* The latest article opens the page at full width. */
+  .blog__grid > li:first-child {
+    grid-column: 1 / -1;
   }
 
   @media (min-width: 40rem) {

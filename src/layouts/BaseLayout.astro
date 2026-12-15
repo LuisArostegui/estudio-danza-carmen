@@ -187,25 +187,40 @@ const structuredData = [
         const revealAll = () =>
           items.forEach((el) => el.classList.add("is-revealed"));
         window.addEventListener("beforeprint", revealAll);
-        window.setTimeout(revealAll, 3000);
+        // Safety net. data-reveal="scroll" opts out: long reads reveal at the
+        // reader's pace, not after three seconds.
+        window.setTimeout(
+          () =>
+            items.forEach((el) => {
+              if (el.dataset.reveal !== "scroll")
+                el.classList.add("is-revealed");
+            }),
+          3000,
+        );
         if (!("IntersectionObserver" in window)) {
           items.forEach((el) => el.classList.add("is-revealed"));
           return;
         }
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              entry.target.classList.add("is-revealed");
-              io.unobserve(entry.target);
-            });
-          },
-          { threshold: 0.15 },
-        );
+        const observer = (threshold) => {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-revealed");
+                io.unobserve(entry.target);
+              });
+            },
+            { threshold },
+          );
+          return io;
+        };
+        const io = observer(0.15);
+        // Long text blocks appear as soon as they peek in.
+        const ioScroll = observer(0);
         items.forEach((el) => {
           const delay = Math.min(Number(el.dataset.revealDelay) || 0, 300);
           if (delay) el.style.transitionDelay = delay + "ms";
-          io.observe(el);
+          (el.dataset.reveal === "scroll" ? ioScroll : io).observe(el);
         });
       })();
     </script>

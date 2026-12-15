@@ -118,7 +118,7 @@ test.describe("catalogue", () => {
       const gallery = page.locator(".activity-gallery");
       if (await gallery.count())
         expect(await gallery.locator(".photo").count()).toBeGreaterThan(0);
-      for (const summary of await page.locator(".activity-faqs__item").all())
+      for (const summary of await page.getByTestId("faq-item").all())
         await expect(summary.locator("p")).not.toHaveText("");
     });
   }

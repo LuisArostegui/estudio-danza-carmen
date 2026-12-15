@@ -1,0 +1,152 @@
+---
+/**
+ * Questions that unfold. Native <details>, so keyboard, find-in-page and
+ * no-JS all work; the motion is CSS on ::details-content and browsers
+ * without it open the answer at once.
+ */
+type Props = { items: { question: string; answer?: string }[] };
+
+const { items } = Astro.props;
+---
+
+<div class="faq-list">
+  {
+    items.map(({ question, answer }) => (
+      <details class="faq" data-testid="faq-item">
+        <summary>
+          <span>{question}</span>
+          <span class="faq__icon" aria-hidden="true" />
+        </summary>
+        <div class="faq__clip">
+          <p>{answer}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq-list {
+    max-inline-size: var(--layout-text-max);
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .faq {
+    position: relative;
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+
+  .faq summary {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.1rem;
+    cursor: pointer;
+    color: var(--color-ink);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.45;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Plus sign on a pink disc; the upright stroke lies down when open. */
+  .faq__icon {
+    position: relative;
+    flex: none;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-pink-strong);
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    position: absolute;
+    inset: calc(50% - 0.5px) 0.7rem auto;
+    block-size: 1px;
+    background: var(--color-ink);
+    content: "";
+  }
+
+  .faq__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .faq summary:hover .faq__icon,
+  .faq[open] .faq__icon {
+    background: var(--color-pink);
+  }
+
+  .faq[open] .faq__icon::before {
+    transform: rotate(180deg);
+  }
+
+  .faq[open] .faq__icon::after {
+    transform: rotate(180deg);
+  }
+
+  .faq__clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .faq p {
+    margin: 0;
+    padding-block: 0.1rem 1.4rem;
+    padding-inline-end: 3.5rem;
+    color: var(--color-body);
+    line-height: 1.65;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__icon {
+      transition: background-color var(--motion-duration-base)
+        var(--motion-ease-standard);
+    }
+
+    .faq__icon::before,
+    .faq__icon::after {
+      transition: transform var(--motion-duration-slow)
+        var(--motion-ease-header);
+    }
+
+    @supports selector(::details-content) {
+      /* Grid rows 0fr → 1fr reach the answer's own height in every engine. */
+      .faq::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition:
+          grid-template-rows 450ms var(--motion-ease-header),
+          content-visibility 450ms allow-discrete;
+      }
+
+      .faq[open]::details-content {
+        grid-template-rows: 1fr;
+      }
+
+      .faq p {
+        opacity: 0;
+        transform: translateY(-12px);
+        transition:
+          opacity var(--motion-duration-base) var(--motion-ease-standard),
+          transform 450ms var(--motion-ease-header);
+      }
+
+      .faq[open] p {
+        opacity: 1;
+        transform: none;
+        transition-delay: 120ms, 0ms;
+      }
+    }
+  }
+</style>

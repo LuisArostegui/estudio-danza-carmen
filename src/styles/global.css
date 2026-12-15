@@ -119,6 +119,9 @@
   --motion-duration-slow: 500ms;
   --motion-ease-standard: ease-out;
   --motion-ease-image: cubic-bezier(0.27, 0.76, 0.72, 0.9);
+  /* For scroll-driven animations. Keep it a var(): with a literal curve the CSS
+     minifier folds animation-timeline into the shorthand, which browsers drop. */
+  --motion-ease-scroll: linear;
   --motion-duration-header: 600ms;
   --motion-duration-wipe: 500ms;
   --motion-ease-header: cubic-bezier(0.77, 0, 0.175, 1);
@@ -443,6 +446,17 @@ body.menu-open {
 
 .section-title-block--dark .section-title-block__intro {
   color: var(--color-dark-muted);
+}
+
+/* Blog photos open like a stage curtain. Starts half open, never hidden. */
+@keyframes curtain-open {
+  from {
+    clip-path: inset(0 25%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @keyframes section-rule-draw {

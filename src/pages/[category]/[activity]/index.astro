@@ -3,6 +3,7 @@ const showPreviewNotes = import.meta.env.PUBLIC_HIDE_PREVIEW_NOTES !== "true";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Carousel from "../../../components/Carousel.astro";
 import EnquiryForm from "../../../components/EnquiryForm.astro";
+import FaqList from "../../../components/FaqList.astro";
 import Photo from "../../../components/Photo.astro";
 import SectionTitle from "../../../components/SectionTitle.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -190,14 +191,7 @@ const pageTitle = data.seoTitle ?? `${data.title} · Estudio de Danza Carmen`;
       !isPending && faqs.length > 0 && (
         <section class="activity-faqs" aria-labelledby="activity-faqs-title">
           <SectionTitle id="activity-faqs-title" title="Preguntas frecuentes" />
-          <div class="activity-faqs__list">
-            {faqs.map((faq) => (
-              <details class="activity-faqs__item">
-                <summary>{faq.question}</summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList items={faqs} />
         </section>
       )
     }
@@ -430,34 +424,6 @@ const pageTitle = data.seoTitle ?? `${data.title} · Estudio de Danza Carmen`;
     margin: 0;
     color: var(--color-body);
     font-size: var(--font-size-small);
-    line-height: 1.6;
-  }
-
-  .activity-faqs__list {
-    display: grid;
-    max-width: var(--layout-text-max);
-    border-top: 1px solid var(--color-border-subtle);
-  }
-
-  .activity-faqs__item {
-    padding-block: 1rem;
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
-
-  .activity-faqs__item summary {
-    cursor: pointer;
-    color: var(--color-ink);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .activity-faqs__item summary:focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-
-  .activity-faqs__item p {
-    margin: 0.75rem 0 0;
-    color: var(--color-body);
     line-height: 1.6;
   }
 
