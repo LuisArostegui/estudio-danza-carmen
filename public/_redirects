@@ -1,15 +1,28 @@
 # Permanent redirects from the previous carmendanza.es (URLs seen 2026-12-15).
-# Cloudflare Workers Static Assets reads this file. /contacto and / keep their URL.
+# Cloudflare Workers Static Assets reads this file and matches paths exactly, so
+# each URL is listed with and without a final slash. /contacto and / keep their URL.
 # /transparencia-de-ia has no equivalent and is left to return 404.
 /academia-baile-granada /sobre-nosotros/ 301
+/academia-baile-granada/ /sobre-nosotros/ 301
 /clases-de-danza-en-granada /horarios/ 301
+/clases-de-danza-en-granada/ /horarios/ 301
 /disciplinas-baile-en-granada /clases-de-ballet-granada/ 301
+/disciplinas-baile-en-granada/ /clases-de-ballet-granada/ 301
 /galerias /espectaculos/ 301
+/galerias/ /espectaculos/ 301
 /galerias/espectaculos /espectaculos/ 301
+/galerias/espectaculos/ /espectaculos/ 301
 /galerias/instalaciones /sobre-nosotros/#instalaciones 301
+/galerias/instalaciones/ /sobre-nosotros/#instalaciones 301
 /noticias /cursos/ 301
+/noticias/ /cursos/ 301
 /noticias/back-in-ballet-shape /clases-de-ballet-granada/ballet-para-adultos/ 301
+/noticias/back-in-ballet-shape/ /clases-de-ballet-granada/ballet-para-adultos/ 301
 /noticias/curso-de-ballet-con-pedro-cruz /cursos/ 301
+/noticias/curso-de-ballet-con-pedro-cruz/ /cursos/ 301
 /noticias/cursos-de-flamenco-y-sevillanas /otras-disciplinas/sevillanas/ 301
+/noticias/cursos-de-flamenco-y-sevillanas/ /otras-disciplinas/sevillanas/ 301
 /condiciones-de-la-lopd /legal/privacy-policy/ 301
+/condiciones-de-la-lopd/ /legal/privacy-policy/ 301
 /politica-de-cookies /legal/cookie-policy/ 301
+/politica-de-cookies/ /legal/cookie-policy/ 301

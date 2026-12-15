@@ -8,6 +8,11 @@ export function articleHref(article: Article): string {
   return `/blog/${article.id}/`;
 }
 
+/** Pages that exist only while there are visible articles (header, footer). */
+export async function hasBlog(): Promise<boolean> {
+  return (await getArticles()).length > 0;
+}
+
 /** Articles this build may show, newest first. */
 export async function getArticles(): Promise<Article[]> {
   const build = {

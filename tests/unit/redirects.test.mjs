@@ -26,10 +26,13 @@ const rules = async () =>
 
 test("every known old URL has one permanent redirect", async () => {
   const all = await rules();
-  for (const url of OLD_URLS) {
+  for (const url of OLD_URLS.flatMap((old) => [old, `${old}/`])) {
     const found = all.filter(([from]) => from === url);
     assert.equal(found.length, 1, url);
     assert.equal(found[0][2], "301", url);
+    // Both spellings must lead to the same page.
+    const plain = all.find(([from]) => from === url.replace(/\/$/, ""));
+    assert.equal(found[0][1], plain[1], url);
   }
 });
 

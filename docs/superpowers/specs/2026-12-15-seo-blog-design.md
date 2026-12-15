@@ -17,10 +17,10 @@ Links to the site should show a photo and a description when shared, search engi
 - Only `complete` pages get a canonical URL and appear in `sitemap.xml`. The sitemap is made from the built HTML, so it cannot disagree with `noindex`.
 - Every page gets Open Graph data. Image: its own photo, or `escenario-tutus-rosas.jpg`. Output is a 1200×630 JPEG under 300 KB (WhatsApp).
 - Structured data: `LocalBusiness` on Inicio and Contacto, `BreadcrumbList` wherever there are breadcrumbs, `BlogPosting` on articles. No review or rating markup (Google does not allow it for a business's own reviews) and no `FAQPage` (Google removed that result in May 2026). Opening hours, email and coordinates stay out until confirmed.
-- Blog routes: `/blog/` and `/blog/[slug]/`. The link goes in the footer; Elena's six header entries do not change.
+- Blog routes: `/blog/` and `/blog/[slug]/`. The link goes in the footer and in the "Otras páginas" bar and mobile list (#83); Elena's six main menu entries do not change.
 - Article status: `draft` is never built. `review` is built in local and private review builds, always `noindex`, and left out of the public build. `complete` is public.
 - The build fails when a `review` or `complete` article lacks a description, photo, short answer or existing related class, or has an H1 in its body.
-- `/blog/` and its footer link do not exist while there are no visible articles.
+- `/blog/` and its links (bar, mobile menu, footer) do not exist while there are no visible articles.
 - Byline: the school, until a named author approves the article.
 
 ## Non-goals

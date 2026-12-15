@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import type { Page } from "@playwright/test";
 
 /**
@@ -30,6 +30,23 @@ export function homeCopy(key: string, index = 0): string {
     throw new Error(`Missing home copy: ${key}[${index}]`);
   return value;
 }
+
+/** Real blog articles and their status, so approving one needs no test edit. */
+export const BLOG_ARTICLES = readdirSync("src/content/blog")
+  .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
+  .map((file) => ({
+    path: `/blog/${file.replace(/\.md$/, "")}/`,
+    status: readFileSync(`src/content/blog/${file}`, "utf8").match(
+      /^status:\s*(\w+)/m,
+    )?.[1],
+  }))
+  .filter(({ status }) => status !== "draft");
+
+/** Blog pages search engines may index: none until an article is approved. */
+const approved = BLOG_ARTICLES.filter(({ status }) => status === "complete");
+export const INDEXED_BLOG_PATHS = approved.length
+  ? ["/blog/", ...approved.map(({ path }) => path)]
+  : [];
 
 /** True when the header collapses into the mobile menu (< 64rem). */
 export async function isMobileMenu(page: Page): Promise<boolean> {

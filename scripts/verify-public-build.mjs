@@ -64,7 +64,7 @@ try {
   const hasBlog = files.includes(path.join(outDir, "blog/index.html"));
   const home = await readFile(path.join(outDir, "index.html"), "utf8");
   if (home.includes('href="/blog/"') !== hasBlog)
-    problems.push("footer: Blog link and /blog/ page do not match");
+    problems.push("navigation: Blog link and /blog/ page do not match");
 
   const horarios = await readFile(
     path.join(outDir, "horarios/index.html"),

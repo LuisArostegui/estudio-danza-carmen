@@ -434,7 +434,11 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Formato AAAA-MM-DD");
  * fallback on purpose: an incomplete article must stop the build.
  */
 const blog = defineCollection({
-  loader: glob({ pattern: ["*.md", "!_*.md"], base: "./src/content/blog" }),
+  // CARMEN_BLOG_DIR lets scripts/verify-blog-states.mjs build fixture articles.
+  loader: glob({
+    pattern: ["*.md", "!_*.md"],
+    base: buildEnv.CARMEN_BLOG_DIR ?? "./src/content/blog",
+  }),
   schema: ({ image }) =>
     z
       .object({

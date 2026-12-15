@@ -1,8 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { waitForRevealsSettled } from "./helpers";
+import {
+  BLOG_ARTICLES,
+  INDEXED_BLOG_PATHS,
+  waitForRevealsSettled,
+} from "./helpers";
 
 const ARTICLE = "/blog/a-que-edad-empezar-ballet/";
+const isIndexed = (path: string) => INDEXED_BLOG_PATHS.includes(path);
+
+test.skip(
+  !BLOG_ARTICLES.some(({ path }) => path === ARTICLE),
+  "the sample article is a draft",
+);
 
 test("the footer leads to the blog and to its article", async ({ page }) => {
   await page.goto("/");
@@ -12,7 +22,10 @@ test("the footer leads to the blog and to its article", async ({ page }) => {
     .click();
   await expect(page).toHaveURL(/\/blog\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  await page.getByTestId("article-card").first().click();
+  await page
+    .getByTestId("article-card")
+    .and(page.locator(`[href="${ARTICLE}"]`))
+    .click();
   await expect(page).toHaveURL(new RegExp(`${ARTICLE}$`));
 });
 
@@ -43,7 +56,7 @@ test("the index jumps to every section", async ({ page }) => {
     await expect(page.locator(`[id="${href.slice(1)}"]`)).toHaveCount(1);
 });
 
-test("an article has BlogPosting data and stays noindex in review", async ({
+test("an article has BlogPosting data and is noindex until approved", async ({
   page,
 }) => {
   await page.goto(ARTICLE);
@@ -58,17 +71,16 @@ test("an article has BlogPosting data and stays noindex in review", async ({
     "content",
     "article",
   );
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-    "content",
-    "noindex",
-  );
+  await expect(
+    page.locator('meta[name="robots"][content="noindex"]'),
+  ).toHaveCount(isIndexed(ARTICLE) ? 0 : 1);
 });
 
 test("a class page links back to the articles about it", async ({ page }) => {
   await page.goto("/clases-de-ballet-granada/diverballet/");
   await expect(
-    page.getByTestId("activity-articles").getByRole("link"),
-  ).toHaveAttribute("href", ARTICLE);
+    page.getByTestId("activity-articles").locator(`a[href="${ARTICLE}"]`),
+  ).toHaveCount(1);
   await page.goto("/otras-disciplinas/sevillanas/");
   await expect(page.getByTestId("activity-articles")).toHaveCount(0);
 });
@@ -78,7 +90,7 @@ for (const path of ["/blog/", ARTICLE]) {
     await page.goto(path);
     await expect(page.locator("body")).toHaveAttribute(
       "data-page-status",
-      "review",
+      isIndexed(path) ? "complete" : "review",
     );
     await waitForRevealsSettled(page);
     const { violations } = await new AxeBuilder({ page }).analyze();

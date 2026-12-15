@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { ADULTOS_PATH, VERIFIED_PAGES } from "./helpers";
+import { ADULTOS_PATH, INDEXED_BLOG_PATHS, VERIFIED_PAGES } from "./helpers";
 
 const SITE = "https://carmendanza.es";
 
@@ -81,7 +81,9 @@ test("sitemap lists exactly the indexable pages", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(urls).toEqual(
-    VERIFIED_PAGES.map(({ path }) => `${SITE}${path}`).sort(),
+    [...VERIFIED_PAGES.map(({ path }) => path), ...INDEXED_BLOG_PATHS]
+      .map((path) => `${SITE}${path}`)
+      .sort(),
   );
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);

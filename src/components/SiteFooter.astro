@@ -1,5 +1,5 @@
 ---
-import { getArticles } from "../lib/blog";
+import { hasBlog } from "../lib/blog";
 import { getSchool } from "../lib/catalog";
 import type { SiteSettings } from "../lib/sanity/types";
 
@@ -9,8 +9,7 @@ type Props = {
 };
 
 const school = await getSchool();
-// The blog page only exists while it has visible articles.
-const hasBlog = (await getArticles()).length > 0;
+const showBlog = await hasBlog();
 const legal = [
   { label: "Aviso legal", href: "/legal/legal-notice/" },
   { label: "Política de privacidad", href: "/legal/privacy-policy/" },
@@ -44,7 +43,7 @@ const legal = [
       <li><a href="/horarios/">Consulta nuestros horarios</a></li>
       <li><a href="/contacto/">Contacto</a></li>
       {
-        hasBlog && (
+        showBlog && (
           <li>
             <a href="/blog/">Blog</a>
           </li>

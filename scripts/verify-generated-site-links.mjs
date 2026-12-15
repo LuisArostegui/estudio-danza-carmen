@@ -44,14 +44,24 @@ for (const file of await readdir("src/content/activities")) {
     activityRoutes.push(`/${familySlug[family]}/${file.replace(/\.md$/, "")}/`);
 }
 
-/** Blog articles in review; the blog index follows them. */
+/**
+ * Blog articles by status, read from the content files. The blog index is
+ * verified as soon as one article is approved.
+ */
 const articleRoutes = [];
 for (const file of await readdir("src/content/blog")) {
   if (!file.endsWith(".md") || file.startsWith("_")) continue;
   const source = await readFile(`src/content/blog/${file}`, "utf8");
-  if (/^status:\s*review/m.test(source))
-    articleRoutes.push(`/blog/${file.replace(/\.md$/, "")}/`);
+  const status = source.match(/^status:\s*(\w+)/m)?.[1];
+  const route = `/blog/${file.replace(/\.md$/, "")}/`;
+  if (status === "review") articleRoutes.push(route);
+  if (status === "complete") {
+    if (!VERIFIED_ROUTES.includes("/blog/")) VERIFIED_ROUTES.push("/blog/");
+    VERIFIED_ROUTES.push(route);
+  }
 }
+if (articleRoutes.length > 0 && !VERIFIED_ROUTES.includes("/blog/"))
+  articleRoutes.push("/blog/");
 
 /**
  * Built pages with full content awaiting owner review. Each must exist, be
@@ -65,7 +75,6 @@ const REVIEW_ROUTES = [
   "/examenes-rad/",
   "/cursos/",
   "/regala-danza/",
-  "/blog/",
   ...articleRoutes,
   ...activityRoutes,
 ];
