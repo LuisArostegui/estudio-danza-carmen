@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import sharp from "sharp";
 import { BLOG_ARTICLES } from "./helpers";
 
 /** Blog visuals: full-width photo, scroll motion and animated questions. */
@@ -110,6 +111,40 @@ for (const path of [ARTICLE, ACTIVITY]) {
       const closing = await toggle();
       expect(closing.at(-1)).toBeCloseTo(closed, 0);
       expect(between(closing)).toBeGreaterThan(2);
+    });
+
+    test("the plus and minus stay visible in high contrast", async ({
+      page,
+    }) => {
+      await page.emulateMedia({
+        reducedMotion: "reduce",
+        forcedColors: "active",
+      });
+      await page.goto(path);
+      const item = page.getByTestId("faq-item").first();
+      const icon = item.locator(".faq__icon");
+      // Contrast between the darkest and lightest pixel in the icon's centre,
+      // inside the disc outline, so only the strokes count.
+      const contrast = async () => {
+        const image = sharp(await icon.screenshot());
+        const { width, height } = await image.metadata();
+        const { channels } = await image
+          .extract({
+            left: Math.round(width! * 0.25),
+            top: Math.round(height! * 0.25),
+            width: Math.round(width! * 0.5),
+            height: Math.round(height! * 0.5),
+          })
+          .greyscale()
+          .toBuffer()
+          .then((buffer) => sharp(buffer).stats());
+        return channels[0].max - channels[0].min;
+      };
+      expect(await contrast()).toBeGreaterThan(100);
+      await item.locator("summary").click();
+      await expect(item).toHaveAttribute("open", "");
+      await page.mouse.move(0, 0);
+      expect(await contrast()).toBeGreaterThan(100);
     });
 
     test("the keyboard opens an answer", async ({ page }) => {
