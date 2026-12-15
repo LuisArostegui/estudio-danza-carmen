@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import ActivityCard from "../../components/ActivityCard.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqList from "../../components/FaqList.astro";
 import Photo from "../../components/Photo.astro";
 import SectionTitle from "../../components/SectionTitle.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -48,151 +49,177 @@ const showPreviewNotes = import.meta.env.PUBLIC_HIDE_PREVIEW_NOTES !== "true";
     author: data.author,
   }}
 >
-  <article class="shell article">
-    <Breadcrumbs
-      items={[
-        { label: "Inicio", href: "/" },
-        { label: "Blog", href: "/blog/" },
-        { label: data.title },
-      ]}
-    />
+  <article class="article">
+    <div class="article__progress" aria-hidden="true"></div>
 
-    <header class="article__header">
-      <SectionTitle as="h1" title={data.title} eyebrow={data.category} />
-      <p class="article__meta">
-        Por {data.author ?? school.name} · <time
-          datetime={data.publishedAt}
-          data-testid="article-date">{formatDate(data.publishedAt)}</time
-        >
-        {
-          data.updatedAt && data.updatedAt !== data.publishedAt && (
-            <>
-              {" · Actualizado el "}
-              <time datetime={data.updatedAt}>
-                {formatDate(data.updatedAt)}
-              </time>
-            </>
-          )
-        }
-      </p>
-    </header>
-
-    <div class="article__photo">
-      <Photo
-        photo={data.photo}
-        sizes="(min-width: 75rem) 72rem, 100vw"
-        priority
+    <div class="shell article__crumbs">
+      <Breadcrumbs
+        items={[
+          { label: "Inicio", href: "/" },
+          { label: "Blog", href: "/blog/" },
+          { label: data.title },
+        ]}
       />
     </div>
 
-    <div class="article__text">
-      <p class="article__answer" data-testid="article-answer">{data.answer}</p>
+    <div class="article__hero">
+      <div class="article__photo" data-testid="article-photo">
+        <div class="article__drift photo-frame">
+          <Photo photo={data.photo} sizes="100vw" priority />
+        </div>
+      </div>
+    </div>
+
+    <div class="shell article__body">
+      <header class="article__header" data-testid="article-header">
+        <SectionTitle as="h1" title={data.title} eyebrow={data.category} />
+        <p class="article__meta">
+          Por {data.author ?? school.name} · <time
+            datetime={data.publishedAt}
+            data-testid="article-date">{formatDate(data.publishedAt)}</time
+          >
+          {
+            data.updatedAt && data.updatedAt !== data.publishedAt && (
+              <>
+                {" · Actualizado el "}
+                <time datetime={data.updatedAt}>
+                  {formatDate(data.updatedAt)}
+                </time>
+              </>
+            )
+          }
+        </p>
+      </header>
+
+      <div class="article__text">
+        <p
+          class="article__answer"
+          data-reveal="scroll"
+          data-testid="article-answer"
+        >
+          {data.answer}
+        </p>
+
+        {
+          showToc && (
+            <nav
+              class="article__toc"
+              data-reveal="scroll"
+              aria-labelledby="article-toc-title"
+              data-testid="article-toc"
+            >
+              <p id="article-toc-title" class="eyebrow">
+                En este artículo
+              </p>
+              <ol>
+                {sections.map(({ slug, text }) => (
+                  <li>
+                    <a href={`#${slug}`}>{text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+
+        <div class="article__prose" data-article-prose><Content /></div>
+        <script is:inline>
+          /* Markdown has no attributes: mark its blocks for the layout's reveal. */
+          for (const block of document.querySelector("[data-article-prose]")
+            .children)
+            block.dataset.reveal = "scroll";
+        </script>
+
+        {
+          data.faqs.length > 0 && (
+            <section
+              class="article__faqs"
+              data-reveal="scroll"
+              aria-labelledby="article-faqs-title"
+            >
+              <h2 id="article-faqs-title">Preguntas frecuentes</h2>
+              <FaqList items={data.faqs} />
+            </section>
+          )
+        }
+      </div>
+
+      <section
+        class="article__section"
+        aria-labelledby="article-classes-title"
+        data-testid="article-classes"
+      >
+        <SectionTitle
+          id="article-classes-title"
+          title={activities.length > 1
+            ? "Clases relacionadas"
+            : "Clase relacionada"}
+        />
+        <ul class="article__cards">
+          {
+            activities.map((activity, index) => (
+              <li data-reveal="scroll" data-reveal-delay={index * 80}>
+                <ActivityCard activity={activity} />
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          class="button button--primary"
+          href={enquiryHref(activities[0])}
+          data-testid="article-cta"
+        >
+          Consulta sin compromiso
+        </a>
+      </section>
 
       {
-        showToc && (
-          <nav
-            class="article__toc"
-            aria-labelledby="article-toc-title"
-            data-testid="article-toc"
+        related.length > 0 && (
+          <section
+            class="article__section"
+            aria-labelledby="article-related-title"
           >
-            <p id="article-toc-title" class="eyebrow">
-              En este artículo
-            </p>
-            <ol>
-              {sections.map(({ slug, text }) => (
-                <li>
-                  <a href={`#${slug}`}>{text}</a>
+            <SectionTitle id="article-related-title" title="Sigue leyendo" />
+            <ul class="article__cards">
+              {related.map((item, index) => (
+                <li data-reveal="scroll" data-reveal-delay={index * 80}>
+                  <ArticleCard article={item} as="h3" />
                 </li>
               ))}
-            </ol>
-          </nav>
-        )
-      }
-
-      <div class="article__prose"><Content /></div>
-
-      {
-        data.faqs.length > 0 && (
-          <section class="article__faqs" aria-labelledby="article-faqs-title">
-            <h2 id="article-faqs-title">Preguntas frecuentes</h2>
-            {data.faqs.map((faq) => (
-              <details>
-                <summary>{faq.question}</summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
+            </ul>
           </section>
         )
       }
+
+      {
+        showPreviewNotes && data.pendingFacts.length > 0 && (
+          <details class="preview-note">
+            <summary>Artículo en revisión: datos por confirmar</summary>
+            <ul>
+              {data.pendingFacts.map((fact) => (
+                <li>{fact}</li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
     </div>
-
-    <section
-      class="article__section"
-      aria-labelledby="article-classes-title"
-      data-testid="article-classes"
-    >
-      <SectionTitle
-        id="article-classes-title"
-        title={activities.length > 1
-          ? "Clases relacionadas"
-          : "Clase relacionada"}
-      />
-      <ul class="article__cards">
-        {
-          activities.map((activity) => (
-            <li>
-              <ActivityCard activity={activity} />
-            </li>
-          ))
-        }
-      </ul>
-      <a
-        class="button button--primary"
-        href={enquiryHref(activities[0])}
-        data-testid="article-cta"
-      >
-        Consulta sin compromiso
-      </a>
-    </section>
-
-    {
-      related.length > 0 && (
-        <section
-          class="article__section"
-          aria-labelledby="article-related-title"
-        >
-          <SectionTitle id="article-related-title" title="Sigue leyendo" />
-          <ul class="article__cards">
-            {related.map((item) => (
-              <li>
-                <ArticleCard article={item} as="h3" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      showPreviewNotes && data.pendingFacts.length > 0 && (
-        <details class="preview-note">
-          <summary>Artículo en revisión: datos por confirmar</summary>
-          <ul>
-            {data.pendingFacts.map((fact) => (
-              <li>{fact}</li>
-            ))}
-          </ul>
-        </details>
-      )
-    }
   </article>
 </BaseLayout>
 
 <style>
   .article {
+    position: relative;
+    padding-block-end: var(--layout-block-y);
+  }
+
+  .article__crumbs {
+    padding-block: 1.25rem;
+  }
+
+  .article__body {
     display: grid;
-    gap: clamp(1.5rem, 4vw, 2.5rem);
-    padding-block: var(--layout-block-y);
+    gap: clamp(2rem, 5vw, 3.5rem);
   }
 
   .article__header,
@@ -204,31 +231,155 @@ const showPreviewNotes = import.meta.env.PUBLIC_HIDE_PREVIEW_NOTES !== "true";
     margin-inline: auto;
   }
 
+  /* The photo fills the width of the stage; the title sits on a panel of page
+     colour that steps onto it, so it reads well over any photo. */
+  .article__hero {
+    block-size: clamp(18rem, 50svh, 30rem);
+    overflow: hidden;
+    background: var(--color-pink);
+  }
+
+  .article__photo,
+  .article__drift {
+    block-size: 100%;
+  }
+
+  .article__header {
+    --panel-pad: clamp(1.25rem, 5vw, 4rem);
+
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    max-inline-size: calc(var(--layout-text-max) + 2 * var(--panel-pad));
+    margin-block-start: clamp(-8rem, -10vw, -4.5rem);
+    padding: clamp(1.75rem, 4vw, 3rem) var(--panel-pad) 0;
+    background: var(--color-page);
+  }
+
+  @media (min-width: 48rem) {
+    .article__hero {
+      block-size: clamp(26rem, 74svh, 46rem);
+    }
+  }
+
+  .article__progress {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Curtain: two pink wings part from the middle and the photo settles. It
+       starts half open, so the photo counts as painted from the first frame. */
+    .article__photo {
+      animation: curtain-open 1100ms var(--motion-ease-header) both;
+    }
+
+    .article__drift :global(.photo) {
+      animation: article-settle 1600ms var(--motion-ease-image) both;
+    }
+
+    .article__header {
+      animation: article-rise 800ms var(--motion-ease-image) 250ms both;
+    }
+
+    /* The pink line beside the answer draws downwards as it appears. */
+    .article__answer::before {
+      transition: transform 900ms var(--motion-ease-header) 200ms;
+    }
+
+    :global(.js-reveal) .article__answer:not(:global(.is-revealed))::before {
+      transform: scaleY(0);
+    }
+
+    @supports (animation-timeline: view()) {
+      .article__hero {
+        view-timeline: --article-hero block;
+      }
+
+      .article__drift {
+        animation: article-drift var(--motion-ease-scroll) both;
+        animation-range: exit 0% exit 100%;
+        animation-timeline: --article-hero;
+      }
+
+      /* Reading progress along the top edge. */
+      .article {
+        view-timeline: --article-read block;
+      }
+
+      .article__progress {
+        position: fixed;
+        z-index: 1001;
+        inset: 0 0 auto;
+        display: block;
+        block-size: 3px;
+        background: var(--color-pink-ink);
+        transform-origin: left;
+        animation: article-progress var(--motion-ease-scroll) both;
+        animation-range: contain 0% contain 100%;
+        animation-timeline: --article-read;
+        pointer-events: none;
+      }
+
+      /* Each section opens with the site's hairline rule, drawn on scroll. */
+      .article__prose :global(h2)::before {
+        transform-origin: left;
+        animation: article-progress var(--motion-ease-image) both;
+        animation-range: entry 20% cover 35%;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @keyframes article-settle {
+    from {
+      transform: scale(1.12);
+    }
+  }
+
+  @keyframes article-rise {
+    from {
+      transform: translateY(48px);
+    }
+  }
+
+  @keyframes article-drift {
+    to {
+      transform: translateY(22%);
+    }
+  }
+
+  @keyframes article-progress {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   .article__meta {
     margin: 0;
     color: var(--color-body);
     font-size: var(--font-size-small);
   }
 
-  .article__photo {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: var(--color-surface-pale);
-  }
-
-  @media (min-width: 48rem) {
-    .article__photo {
-      aspect-ratio: 2 / 1;
-    }
-  }
-
   .article__answer {
     margin: 0;
-    padding-inline-start: 1.25rem;
-    border-inline-start: 2px solid var(--color-pink);
+    position: relative;
+    padding-inline-start: 1.5rem;
     color: var(--color-ink);
-    font-size: var(--font-size-lead);
-    line-height: 1.5;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .article__answer::before {
+    position: absolute;
+    inset: 0.25em auto 0.25em 0;
+    inline-size: 3px;
+    background: var(--color-pink-strong);
+    content: "";
+    transform-origin: top;
   }
 
   .article__toc {
@@ -248,8 +399,7 @@ const showPreviewNotes = import.meta.env.PUBLIC_HIDE_PREVIEW_NOTES !== "true";
     text-underline-offset: 0.25em;
   }
 
-  .article__toc a:focus-visible,
-  .article__faqs summary:focus-visible {
+  .article__toc a:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
@@ -281,6 +431,15 @@ const showPreviewNotes = import.meta.env.PUBLIC_HIDE_PREVIEW_NOTES !== "true";
     scroll-margin-top: 7rem;
   }
 
+  .article__prose :global(h2)::before {
+    display: block;
+    inline-size: 3.5rem;
+    block-size: 1px;
+    margin-block-end: 1.1rem;
+    background: var(--color-rule);
+    content: "";
+  }
+
   .article__prose :global(h2:first-child),
   .article__faqs h2 {
     margin-block-start: 0;
@@ -291,23 +450,6 @@ const showPreviewNotes = import.meta.env.PUBLIC_HIDE_PREVIEW_NOTES !== "true";
     color: var(--color-ink);
     font-size: 1.1rem;
     font-weight: var(--font-weight-medium);
-  }
-
-  .article__faqs details {
-    padding-block: 1rem;
-    border-block-end: 1px solid var(--color-border-subtle);
-  }
-
-  .article__faqs summary {
-    cursor: pointer;
-    color: var(--color-ink);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .article__faqs details p {
-    margin: 0.75rem 0 0;
-    color: var(--color-body);
-    line-height: 1.6;
   }
 
   .article__section {

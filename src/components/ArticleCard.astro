@@ -3,18 +3,30 @@ import Photo from "./Photo.astro";
 import { articleHref, type Article } from "../lib/blog";
 import { formatDate } from "../lib/blog-rules";
 
-type Props = { article: Article; as?: "h2" | "h3" };
+type Props = {
+  article: Article;
+  as?: "h2" | "h3";
+  /** Wide card with the text stepping onto the photo. */
+  featured?: boolean;
+};
 
-const { article, as: Heading = "h2" } = Astro.props;
+const { article, as: Heading = "h2", featured = false } = Astro.props;
 const { data } = article;
 ---
 
-<a class="article-card" href={articleHref(article)} data-testid="article-card">
+<a
+  class:list={["article-card", featured && "article-card--featured"]}
+  href={articleHref(article)}
+  data-testid="article-card"
+>
   <div class="article-card__media">
     <Photo
       decorative
       photo={data.photo}
-      sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+      sizes={featured
+        ? "(min-width: 72rem) 48rem, 100vw"
+        : "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"}
+      priority={featured}
     />
   </div>
   <div class="article-card__body">
@@ -82,7 +94,37 @@ const { data } = article;
     text-underline-offset: 0.4em;
   }
 
+  @media (min-width: 48rem) {
+    .article-card--featured {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .article-card--featured .article-card__media {
+      grid-area: 1 / 1 / 2 / 9;
+    }
+
+    .article-card--featured .article-card__body {
+      position: relative;
+      grid-area: 1 / 7 / 2 / -1;
+      gap: 0.9rem;
+      margin-block-end: 2.5rem;
+      padding: 2.25rem 0 2.25rem 2.5rem;
+      background: var(--color-page);
+    }
+
+    .article-card--featured .article-card__title {
+      font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    .article-card--featured .article-card__media {
+      animation: curtain-open 1100ms var(--motion-ease-header) both;
+    }
+
     .article-card__media :global(.photo) {
       transition: transform var(--motion-duration-base) var(--motion-ease-image);
     }
