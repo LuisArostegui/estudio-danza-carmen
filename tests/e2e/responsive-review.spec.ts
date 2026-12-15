@@ -15,7 +15,8 @@ function builtRoutes(dir = "dist", prefix = "/"): string[] {
   const entries = readdirSync(dir);
   const routes = entries.includes("index.html") ? [prefix] : [];
   for (const entry of entries) {
-    if (entry.includes(".") || entry === "_astro") continue;
+    // "_astro" and "_redirects" are not pages.
+    if (entry.includes(".") || entry.startsWith("_")) continue;
     routes.push(...builtRoutes(`${dir}/${entry}`, `${prefix}${entry}/`));
   }
   return routes;

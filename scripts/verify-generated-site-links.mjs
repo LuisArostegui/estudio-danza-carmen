@@ -44,6 +44,15 @@ for (const file of await readdir("src/content/activities")) {
     activityRoutes.push(`/${familySlug[family]}/${file.replace(/\.md$/, "")}/`);
 }
 
+/** Blog articles in review; the blog index follows them. */
+const articleRoutes = [];
+for (const file of await readdir("src/content/blog")) {
+  if (!file.endsWith(".md") || file.startsWith("_")) continue;
+  const source = await readFile(`src/content/blog/${file}`, "utf8");
+  if (/^status:\s*review/m.test(source))
+    articleRoutes.push(`/blog/${file.replace(/\.md$/, "")}/`);
+}
+
 /**
  * Built pages with full content awaiting owner review. Each must exist, be
  * `review` and noindex: a missing page or a fallback placeholder fails.
@@ -56,6 +65,8 @@ const REVIEW_ROUTES = [
   "/examenes-rad/",
   "/cursos/",
   "/regala-danza/",
+  "/blog/",
+  ...articleRoutes,
   ...activityRoutes,
 ];
 

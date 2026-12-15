@@ -17,7 +17,7 @@ if (!home) throw new Error("Missing src/content/home/inicio.md");
 const d = home.data;
 ---
 
-<BaseLayout title={d.title} description={d.description}>
+<BaseLayout title={d.title} description={d.description} business>
   <HomeHero hero={d.hero} />
   <HomeStory story={d.story} />
   <HomeClasses classes={d.classes} />

@@ -1,0 +1,336 @@
+---
+import { render } from "astro:content";
+import ActivityCard from "../../components/ActivityCard.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Photo from "../../components/Photo.astro";
+import SectionTitle from "../../components/SectionTitle.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getArticles, type Article } from "../../lib/blog";
+import { formatDate, relatedArticles } from "../../lib/blog-rules";
+import { enquiryHref, getActivities, getSchool } from "../../lib/catalog";
+
+/** The one template for every blog article. */
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article, related: relatedArticles(article, articles) },
+  }));
+}
+
+type Props = { article: Article; related: Article[] };
+
+const { article, related } = Astro.props;
+const { data } = article;
+const { Content, headings } = await render(article);
+const sections = headings.filter(({ depth }) => depth === 2);
+const showToc = sections.length >= 4;
+
+const school = await getSchool();
+const allActivities = await getActivities();
+// getArticles() already checked that every class exists.
+const activities = data.relatedActivities.map((id) =>
+  allActivities.find((activity) => activity.id === id)!,
+);
+const showPreviewNotes = import.meta.env.PUBLIC_HIDE_PREVIEW_NOTES !== "true";
+---
+
+<BaseLayout
+  title={data.seoTitle ?? `${data.title} · ${school.name}`}
+  description={data.description}
+  pageStatus={data.status === "complete" ? "complete" : "review"}
+  image={data.photo}
+  article={{
+    headline: data.title,
+    publishedAt: data.publishedAt,
+    updatedAt: data.updatedAt,
+    author: data.author,
+  }}
+>
+  <article class="shell article">
+    <Breadcrumbs
+      items={[
+        { label: "Inicio", href: "/" },
+        { label: "Blog", href: "/blog/" },
+        { label: data.title },
+      ]}
+    />
+
+    <header class="article__header">
+      <SectionTitle as="h1" title={data.title} eyebrow={data.category} />
+      <p class="article__meta">
+        Por {data.author ?? school.name} · <time
+          datetime={data.publishedAt}
+          data-testid="article-date">{formatDate(data.publishedAt)}</time
+        >
+        {
+          data.updatedAt && data.updatedAt !== data.publishedAt && (
+            <>
+              {" · Actualizado el "}
+              <time datetime={data.updatedAt}>
+                {formatDate(data.updatedAt)}
+              </time>
+            </>
+          )
+        }
+      </p>
+    </header>
+
+    <div class="article__photo">
+      <Photo
+        photo={data.photo}
+        sizes="(min-width: 75rem) 72rem, 100vw"
+        priority
+      />
+    </div>
+
+    <div class="article__text">
+      <p class="article__answer" data-testid="article-answer">{data.answer}</p>
+
+      {
+        showToc && (
+          <nav
+            class="article__toc"
+            aria-labelledby="article-toc-title"
+            data-testid="article-toc"
+          >
+            <p id="article-toc-title" class="eyebrow">
+              En este artículo
+            </p>
+            <ol>
+              {sections.map(({ slug, text }) => (
+                <li>
+                  <a href={`#${slug}`}>{text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="article__prose"><Content /></div>
+
+      {
+        data.faqs.length > 0 && (
+          <section class="article__faqs" aria-labelledby="article-faqs-title">
+            <h2 id="article-faqs-title">Preguntas frecuentes</h2>
+            {data.faqs.map((faq) => (
+              <details>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </section>
+        )
+      }
+    </div>
+
+    <section
+      class="article__section"
+      aria-labelledby="article-classes-title"
+      data-testid="article-classes"
+    >
+      <SectionTitle
+        id="article-classes-title"
+        title={activities.length > 1
+          ? "Clases relacionadas"
+          : "Clase relacionada"}
+      />
+      <ul class="article__cards">
+        {
+          activities.map((activity) => (
+            <li>
+              <ActivityCard activity={activity} />
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        class="button button--primary"
+        href={enquiryHref(activities[0])}
+        data-testid="article-cta"
+      >
+        Consulta sin compromiso
+      </a>
+    </section>
+
+    {
+      related.length > 0 && (
+        <section
+          class="article__section"
+          aria-labelledby="article-related-title"
+        >
+          <SectionTitle id="article-related-title" title="Sigue leyendo" />
+          <ul class="article__cards">
+            {related.map((item) => (
+              <li>
+                <ArticleCard article={item} as="h3" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      showPreviewNotes && data.pendingFacts.length > 0 && (
+        <details class="preview-note">
+          <summary>Artículo en revisión: datos por confirmar</summary>
+          <ul>
+            {data.pendingFacts.map((fact) => (
+              <li>{fact}</li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: var(--layout-block-y);
+  }
+
+  .article__header,
+  .article__text {
+    display: grid;
+    gap: 1.5rem;
+    inline-size: 100%;
+    max-inline-size: var(--layout-text-max);
+    margin-inline: auto;
+  }
+
+  .article__meta {
+    margin: 0;
+    color: var(--color-body);
+    font-size: var(--font-size-small);
+  }
+
+  .article__photo {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-surface-pale);
+  }
+
+  @media (min-width: 48rem) {
+    .article__photo {
+      aspect-ratio: 2 / 1;
+    }
+  }
+
+  .article__answer {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 2px solid var(--color-pink);
+    color: var(--color-ink);
+    font-size: var(--font-size-lead);
+    line-height: 1.5;
+  }
+
+  .article__toc {
+    padding: 1.25rem 1.5rem;
+    background: var(--color-surface-pale);
+  }
+
+  .article__toc ol {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  .article__toc a {
+    color: var(--color-ink);
+    text-underline-offset: 0.25em;
+  }
+
+  .article__toc a:focus-visible,
+  .article__faqs summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .article__prose {
+    color: var(--color-body);
+    font-size: var(--font-size-reading);
+    line-height: 1.75;
+  }
+
+  .article__prose :global(p),
+  .article__prose :global(ul),
+  .article__prose :global(ol) {
+    margin: 0 0 1.1rem;
+  }
+
+  .article__prose :global(a) {
+    color: var(--color-pink-ink);
+    text-underline-offset: 0.2em;
+  }
+
+  .article__prose :global(h2),
+  .article__faqs h2 {
+    margin: 2.25rem 0 0.9rem;
+    color: var(--color-ink);
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
+    font-weight: 400;
+    line-height: 1.3;
+    scroll-margin-top: 7rem;
+  }
+
+  .article__prose :global(h2:first-child),
+  .article__faqs h2 {
+    margin-block-start: 0;
+  }
+
+  .article__prose :global(h3) {
+    margin: 1.5rem 0 0.6rem;
+    color: var(--color-ink);
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .article__faqs details {
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+
+  .article__faqs summary {
+    cursor: pointer;
+    color: var(--color-ink);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .article__faqs details p {
+    margin: 0.75rem 0 0;
+    color: var(--color-body);
+    line-height: 1.6;
+  }
+
+  .article__section {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .article__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem 0.75rem;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .article__cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem 1.25rem;
+    }
+  }
+</style>

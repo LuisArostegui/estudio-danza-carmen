@@ -1,0 +1,76 @@
+---
+import ArticleCard from "../../components/ArticleCard.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import SectionTitle from "../../components/SectionTitle.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getArticles, type Article } from "../../lib/blog";
+
+/**
+ * Blog index. A rest route so that /blog/ is not built at all while there are
+ * no visible articles (an index.astro file would always produce a page).
+ */
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.length > 0
+    ? [{ params: { index: undefined }, props: { articles } }]
+    : [];
+}
+
+type Props = { articles: Article[] };
+
+const { articles } = Astro.props;
+const isPublic = articles.some(({ data }) => data.status === "complete");
+---
+
+<BaseLayout
+  title="Blog de ballet y danza en Granada · Estudio de Danza Carmen"
+  description="Artículos del Estudio de Danza Carmen, en Granada, para resolver dudas sobre ballet infantil, ballet para adultos y otras clases de danza."
+  pageStatus={isPublic ? "complete" : "review"}
+  image={articles[0].data.photo}
+>
+  <div class="shell blog">
+    <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Blog" }]} />
+    <SectionTitle
+      as="h1"
+      title="Blog de ballet y danza"
+      intro="Respuestas claras a las dudas más habituales antes de empezar a bailar."
+    />
+    <ul class="blog__grid">
+      {
+        articles.map((article) => (
+          <li>
+            <ArticleCard article={article} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .blog {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: var(--layout-block-y);
+  }
+
+  .blog__grid {
+    display: grid;
+    gap: 2.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .blog__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .blog__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

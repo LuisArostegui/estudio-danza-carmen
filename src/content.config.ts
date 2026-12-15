@@ -425,7 +425,58 @@ const courses = defineCollection({
     }),
 });
 
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Formato AAAA-MM-DD");
+
+/**
+ * One file per blog article; the file name is the URL slug. `_plantilla.md`
+ * explains each field. Drafts are never built, and articles in review never
+ * reach the public build (src/lib/blog-rules.ts). Required fields have no
+ * fallback on purpose: an incomplete article must stop the build.
+ */
+const blog = defineCollection({
+  loader: glob({ pattern: ["*.md", "!_*.md"], base: "./src/content/blog" }),
+  schema: ({ image }) =>
+    z
+      .object({
+        /** H1, card title and headline. */
+        title: z.string().min(1),
+        /** Search title; the school name is added to `title` when missing. */
+        seoTitle: z.string().max(65).optional(),
+        description: z.string().min(70).max(160),
+        status: z.enum(["draft", "review", "complete"]),
+        category: z.enum([
+          "Ballet infantil",
+          "Ballet para adultos",
+          "Técnica y exámenes",
+          "Salud corporal",
+          "Otras disciplinas",
+        ]),
+        publishedAt: isoDate,
+        updatedAt: isoDate.optional(),
+        /** Person who approved the text. Missing = signed by the school. */
+        author: z.string().optional(),
+        /** Direct answer shown before the text. */
+        answer: z.string().min(1),
+        photo: z.object({
+          src: image(),
+          alt: z.string().min(1),
+          focusDesktop: z.string().default("50% 50%"),
+          focusMobile: z.string().default("50% 50%"),
+        }),
+        /** Ids from src/content/activities; the first one is the main CTA. */
+        relatedActivities: z.array(z.string()).min(1),
+        faqs: z
+          .array(z.object({ question: z.string(), answer: z.string() }))
+          .default([]),
+        pendingFacts: z.array(z.string()).default([]),
+      })
+      .refine((data) => !data.updatedAt || data.updatedAt >= data.publishedAt, {
+        message: "updatedAt no puede ser anterior a publishedAt",
+      }),
+});
+
 export const collections = {
+  blog,
   infoPages,
   courses,
   aboutPage,

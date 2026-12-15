@@ -16,6 +16,7 @@ import {
   getSchool,
   type Activity,
 } from "../../../lib/catalog";
+import { articleHref, getArticles } from "../../../lib/blog";
 
 /**
  * Reusable activity template. Complete activities get the full sections;
@@ -47,6 +48,9 @@ const categoryPath = categoryHref(data.family);
 const ctaLabel = data.ctaLabel ?? "Consulta sin compromiso";
 const lead = isPending ? data.summary : data.subtitle;
 const faqs = data.faqs.filter((faq) => Boolean(faq.answer));
+const articles = (await getArticles()).filter((article) =>
+  article.data.relatedActivities.includes(entry.id),
+);
 const pageTitle = data.seoTitle ?? `${data.title} · Estudio de Danza Carmen`;
 ---
 
@@ -54,6 +58,7 @@ const pageTitle = data.seoTitle ?? `${data.title} · Estudio de Danza Carmen`;
   title={pageTitle}
   description={data.description}
   pageStatus={data.status}
+  image={data.photo}
 >
   <article class="activity shell" data-activity-status={data.status}>
     <Breadcrumbs
@@ -193,6 +198,27 @@ const pageTitle = data.seoTitle ?? `${data.title} · Estudio de Danza Carmen`;
               </details>
             ))}
           </div>
+        </section>
+      )
+    }
+
+    {
+      !isPending && articles.length > 0 && (
+        <section
+          class="activity-articles"
+          aria-labelledby="activity-articles-title"
+          data-testid="activity-articles"
+        >
+          <SectionTitle id="activity-articles-title" title="En nuestro blog" />
+          <ul class="activity-articles__list">
+            {articles.map((article) => (
+              <li>
+                <a class="text-link" href={articleHref(article)}>
+                  {article.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       )
     }
@@ -353,6 +379,7 @@ const pageTitle = data.seoTitle ?? `${data.title} · Estudio de Danza Carmen`;
   .activity-gallery,
   .activity-why,
   .activity-faqs,
+  .activity-articles,
   .activity-form {
     display: grid;
     gap: 1.5rem;
@@ -432,6 +459,14 @@ const pageTitle = data.seoTitle ?? `${data.title} · Estudio de Danza Carmen`;
     margin: 0.75rem 0 0;
     color: var(--color-body);
     line-height: 1.6;
+  }
+
+  .activity-articles__list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .activity-form__body {
