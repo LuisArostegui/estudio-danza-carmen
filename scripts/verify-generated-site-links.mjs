@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { readScheduleState } from "./schedule-state.mjs";
 
 const require = createRequire(import.meta.url);
 const astroPackagePath = require.resolve("astro/package.json");
@@ -27,6 +28,8 @@ const VERIFIED_ROUTES = [
   "/clases-de-ballet-granada/ballet-para-adultos/",
   "/contacto/",
 ];
+/** Horarios counts as verified only with the school's confirmed timetable. */
+if (!readScheduleState().isExample) VERIFIED_ROUTES.push("/horarios/");
 
 /** Activity slugs per family, read from the content files. */
 const familySlug = {

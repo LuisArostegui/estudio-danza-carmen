@@ -1,9 +1,11 @@
 import { readFileSync, readdirSync } from "node:fs";
 import type { Page } from "@playwright/test";
+import { readScheduleState } from "../../scripts/schedule-state.mjs";
 
 /**
  * The only routes that count as verified. Pending pages (data-page-status=
  * "pending") are deliberately absent: they must never be counted as verified.
+ * Horarios is here only while its timetable is confirmed.
  */
 export const VERIFIED_PAGES = [
   { slug: "home", path: "/" },
@@ -13,8 +15,10 @@ export const VERIFIED_PAGES = [
     path: "/clases-de-ballet-granada/ballet-para-adultos/",
   },
   { slug: "contacto", path: "/contacto/" },
-  { slug: "horarios", path: "/horarios/" },
-] as const;
+  ...(readScheduleState().isExample
+    ? []
+    : [{ slug: "horarios", path: "/horarios/" }]),
+];
 
 export const ADULTOS_PATH = "/clases-de-ballet-granada/ballet-para-adultos/";
 
