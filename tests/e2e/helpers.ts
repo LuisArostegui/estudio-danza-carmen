@@ -13,6 +13,7 @@ export const VERIFIED_PAGES = [
     path: "/clases-de-ballet-granada/ballet-para-adultos/",
   },
   { slug: "contacto", path: "/contacto/" },
+  { slug: "horarios", path: "/horarios/" },
 ] as const;
 
 export const ADULTOS_PATH = "/clases-de-ballet-granada/ballet-para-adultos/";

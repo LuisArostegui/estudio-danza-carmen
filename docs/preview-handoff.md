@@ -26,9 +26,9 @@ discrepancies and the owner checklist: `docs/preview-inventory.md`.
 - Inicio: the seven show tiles link to `/espectaculos/#slug` (from the
   `performances` collection). Header Escape closes the focused and hovered
   panels and keeps focus on the owning category.
-- Horarios shows an empty state in public builds while the data is an example.
-- Still pending: the three legal pages (approved texts) and Horarios (real
-  timetable). Blog is post-MVP backlog.
+- Horarios shows Elena's real timetable (2026-12-16). If `isExample` is set
+  again, public builds show an empty state.
+- Still pending: the three legal pages (approved texts). Blog is post-MVP backlog.
 
 Next session: start from `docs/preview-inventory.md` and the owner answers;
 replace pending facts in `src/content/**` and move pages from `review` to

@@ -36,7 +36,6 @@ closing:
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
   - "Needs owner confirmation: foto de esta clase (por recibir de Elena)"
-  - "Needs owner confirmation: días, horarios y grupos abiertos ahora mismo"
 ---
 
 ## ¿Qué se trabaja en la clase de técnica de puntas?
