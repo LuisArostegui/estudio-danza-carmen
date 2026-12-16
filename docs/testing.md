@@ -70,7 +70,7 @@ pnpm test:e2e:engines
 - `seo.spec.ts`: canonical, sharing data and image (1200×630 JPEG under 300 KB), structured data, sitemap, robots and icons.
 - `pnpm check:blog` (part of `validate`) builds fixture articles from `tests/fixtures/blog-*` in every state and checks pages, links, `noindex` and sitemap. The other blog checks read each article's real status, so approving one needs no test edit.
 - `blog.spec.ts`: footer link, blog index, article template, related classes and `noindex` while in review.
-- `horarios.spec.ts`: `/horarios/` is pending example data (noindex, `schedule-example-note` banner), filter tabs (`aria-pressed`, hidden sessions, "Todas" restores), session links return 200, no overflow at 390px, axe, screenshots. It is deliberately not in `VERIFIED_PAGES`.
+- `horarios.spec.ts`: `/horarios/` shows the school's confirmed timetable (all 21 rows, in the table and in the phone list), indexing and banner match the data state, filter tabs (`aria-pressed`, hidden sessions, "Todas" restores), session links return 200, no overflow at 390px, axe, screenshots. With a confirmed timetable the page is also in `VERIFIED_PAGES` and `VERIFIED_ROUTES`; with `isExample: true` it leaves both (`scripts/schedule-state.mjs`).
 - Screenshots (above the fold and full page, both widths) are written to `test-results/preview-shots/`, which is gitignored.
 
 The axe result is an automated signal only; it is not a WCAG conformance claim.
@@ -91,9 +91,9 @@ The axe result is an automated signal only; it is not a WCAG conformance claim.
 
 ## Verified vs Pending Pages
 
-Only four routes are verified: `/`, `/clases-de-ballet-granada/`, `/clases-de-ballet-granada/ballet-para-adultos/` and `/contacto/` (`VERIFIED_ROUTES` in `scripts/verify-generated-site-links.mjs`, `VERIFIED_PAGES` in `tests/e2e/helpers.ts`).
+Four routes are always verified, plus `/horarios/` while its timetable is confirmed: `/`, `/clases-de-ballet-granada/`, `/clases-de-ballet-granada/ballet-para-adultos/` and `/contacto/` (`VERIFIED_ROUTES` in `scripts/verify-generated-site-links.mjs`, `VERIFIED_PAGES` in `tests/e2e/helpers.ts`).
 
-Every other generated page (18 pending activity fichas, `/salud-corporal/`, `/otras-disciplinas/`, `/sobre-nosotros/`, `/espectaculos/`, `/examenes-rad/`, `/cursos/`, `/horarios/`, the legal stubs) renders `<body data-page-status="pending">` with `noindex`. `pnpm test:site` crawls everything with Linkinator (no route is skipped), then prints a `COMPLETE` and a `PENDING (not verified)` list and fails if a verified route is pending or missing, or if a pending page lacks `noindex`. Pending pages are only checked for being reachable and non-indexable, never counted as verified content. The enquiry form is in test mode (empty `formEndpoint`): valid submissions send nothing.
+Every other generated page (18 pending activity fichas, `/salud-corporal/`, `/otras-disciplinas/`, `/sobre-nosotros/`, `/espectaculos/`, `/examenes-rad/`, `/cursos/`, the legal stubs) renders `<body data-page-status="pending">` with `noindex`. `pnpm test:site` crawls everything with Linkinator (no route is skipped), then prints a `COMPLETE` and a `PENDING (not verified)` list and fails if a verified route is pending or missing, or if a pending page lacks `noindex`. Pending pages are only checked for being reachable and non-indexable, never counted as verified content. The enquiry form is in test mode (empty `formEndpoint`): valid submissions send nothing.
 
 ## Dependency Updates
 

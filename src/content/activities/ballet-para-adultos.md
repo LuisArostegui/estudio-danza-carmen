@@ -39,8 +39,6 @@ closing:
   body: "Rellena el formulario. Escríbenos sin compromiso. Empieza por ti. O vuelve por ti. El ballet te está esperando."
 # Needs owner confirmation (shown only in the private preview):
 pendingFacts:
-  - "Grupos abiertos ahora mismo, sobre todo de iniciación"
-  - "Días y horas de los turnos de mañana y tarde"
   - "Texto del botón «Consulta sin compromiso» (propuesto)"
   - "¿La foto del aula con barra es de un grupo de adultos? Si no, falta una foto de esa clase"
   - "Fotos autorizadas de la clase de adultos para la galería"

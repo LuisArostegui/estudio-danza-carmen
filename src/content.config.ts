@@ -236,16 +236,26 @@ const schedule = defineCollection({
     updated: z.string().optional(),
     note: z.string().optional(),
     days: z.array(z.string()).min(1),
-    slots: z.array(z.object({ start: time, end: time })).min(1),
     sessions: z.array(
-      z.object({
-        /** Activity id from src/content/activities, e.g. "diverballet". */
-        activity: z.string(),
-        day: z.string(),
-        start: time,
-        end: time,
-        group: z.string().optional(),
-      }),
+      z
+        .object({
+          /** Group name as the school writes it, e.g. "Ballet 3". */
+          name: z.string().min(1),
+          days: z.array(z.string()).min(1),
+          start: time,
+          end: time,
+          /** Activity id from src/content/activities, e.g. "diverballet". */
+          activity: z.string().optional(),
+          /** Only for classes without an activity page (RAD exams…). */
+          family: z.enum(["ballet", "salud", "otras"]).optional(),
+          href: z.string().startsWith("/").optional(),
+        })
+        .refine((s) => s.activity || (s.family && s.href), {
+          message: "Indica activity, o bien family y href",
+        })
+        .refine((s) => s.start < s.end, {
+          message: "La hora de fin debe ser posterior a la de inicio",
+        }),
     ),
   }),
 });
